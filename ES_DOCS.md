@@ -376,7 +376,7 @@ en Laravel.
 
 Con el Bot se ejecutaron una serie de pruebas apuntando a una API pública, con el fin de investigar y tratar datos mediante solicitudes HTTP.
 
-`'Slash Commands` es una funcionalidad agregada hace poco. La API de Discord ha cambiado mucho en los últimos años, y parte de los
+`Slash Commands` es una funcionalidad agregada hace poco. La API de Discord ha cambiado mucho en los últimos años, y parte de los
 desarrolladores están migrando el código a nuevas versiones.
 
 <img width="436" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/89958e62-5944-4cb1-a748-9730f9a38dc6">

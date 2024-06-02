@@ -439,7 +439,7 @@ desarrolladores están migrando el código a nuevas versiones.
 
 En este caso, se implementó un nuevo comando que lista el precio de la luz en el día actual. El uso de la API es pública y devuelve datos en formato JSON. En la [web](https://api.preciodelaluz.org) se muestran ejemplos de uso y los endpoints disponibles.
 
-Usando los [embeds](https://discordjs.guide/popular-topics/embeds.html#embed-preview) y un bucle se puede mostrar la serie de precios de manera visual.
+Usando los [embeds](https://discordjs.guide/popular-topics/embeds.html#embed-preview) se puede mostrar la serie de precios de manera visual.
 
 <img width="623" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/64ba4e44-56ef-4990-ac82-4a6248823eb4">
 

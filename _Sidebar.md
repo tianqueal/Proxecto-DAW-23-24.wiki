@@ -3,15 +3,15 @@
 ## [Home](./Home)
 
 ### ES
-- [Comandos](./ES_COMMANDS.md)
-- [Documentación](./ES_DOCS.md)
-- [Estándares](./ES_STANDARDS.md)
-- [Accesibilidad](./ES_A11Y.md)
+- [Comandos](../ES_COMMANDS)
+- [Documentación](../ES_DOCS)
+- [Estándares](../ES_STANDARDS.md)
+- [Accesibilidad](../ES_A11Y.md)
 
 ### EN
-- [Commands]()
-- [Docs]()
-- [Standards]()
-- [A11y]()
+- [Commands](../EN_COMMANDS)
+- [Docs](../EN_DOCS)
+- [Standards](../EN_STANDARDS.md)
+- [A11y](../EN_A11Y.md)
 
-### [Sources](./SOURCES.md)
+### [Sources](../SOURCES.md)

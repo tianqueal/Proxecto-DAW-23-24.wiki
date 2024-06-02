@@ -3,7 +3,7 @@
 ## [Home](./Home)
 
 ### ES
-- [Comandos](../ES_COMMANDS)
+- [Comandos](./ES_COMMANDS)
 - [Documentación](../ES_DOCS)
 - [Estándares](../ES_STANDARDS)
 - [Accesibilidad](../ES_A11Y)

@@ -10,6 +10,7 @@ This project aims to provide an accessible and user-friendly platform for managi
 - **WCAG AA Compliance**: The application follows WCAG AA accessibility guidelines, ensuring that content is accessible to users with various disabilities.
 - **Best Web Development Practices**: Best practices in web development have been followed, including the use of semantic HTML, ARIA roles, and both accessibility and manual testing.
 - **Dark Mode**: A dark mode has been implemented to enhance the reading experience in low-light environments, although some aspects are still in development.
+- **i18n Support**: The project's API includes support for internationalisation (i18n), currently supporting two languages: English and Spanish. This allows the interface to be accessible to a wider audience, facilitating the use of the platform by users who speak different languages.
 
 The only requirement to use this application is to have a device with a modern web browser, allowing a wide range of users to access and use the platform without issues.
 

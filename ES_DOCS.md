@@ -363,11 +363,25 @@ En este ejemplo, el fondo y el color del texto cambiarán cuando el modo oscuro 
 
 # Cliente Discord
 
+<img width="658" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/e5bd8b3d-a22c-47a6-ad31-1b5f63b4ef19">
+
+
 ## ¿Qué funciones tiene el bot?
 
 El bot ha sido programado utilizando la biblioteca `discord.js`, que permite interactuar con la API de Discord de manera sencilla y eficiente.
 Actualmente proporciona contexto sobre las notas públicas en la comunidad. Esto es posible usando el endpoint público de las notas programado
 en Laravel.
+
+## Pruebas antes del desarrollo
+
+Con el Bot se ejecutaron una serie de pruebas apuntando a una API pública, con el fin de investigar y tratar datos mediante solicitudes HTTP.
+
+`'Slash Commands` es una funcionalidad agregada hace poco. La API de Discord ha cambiado mucho en los últimos años, y parte de los
+desarrolladores están migrando el código a nuevas versiones.
+
+<img width="436" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/89958e62-5944-4cb1-a748-9730f9a38dc6">
+
+En este caso, se implementó un nuevo comando que lista el precio de la luz en el día actual. El uso de la API es pública y devuelve datos en formato JSON. En la [web](https://api.preciodelaluz.org) se muestran ejemplos de uso y los endpoints disponibles.
 
 # Referencias
 
@@ -377,3 +391,4 @@ en Laravel.
 - [TailwindCSS - Documentación oficial](https://tailwindcss.com/docs).
 - [Discord.js - Documentación oficial](https://discord.js.org).
 - [Implementar Editor.js en React](https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l)
+- [API Precio de la luz](https://api.preciodelaluz.org)

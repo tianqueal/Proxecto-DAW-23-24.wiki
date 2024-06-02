@@ -226,7 +226,13 @@ php artisan make:test UserModelTest
 php artisan make:test AuthControllerTest
 ```
 
+Example of the last API test:
+
+<img width="873" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/415ff3d8-9434-4225-be59-493f85a13372">
+
 ### Standard
+
+This project complies with the PSR-12 standard. One way to verify and correct the code is with the `php-cs-fixer` tool developed by the [Symfony team on their GitHub](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer), which governs the code under a number of standards, including PSR-12.
 
 ```bash
 mkdir -p tools/php-cs-fixer  

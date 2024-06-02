@@ -21,6 +21,7 @@
    - [TailwindCSS](#tailwindcss)
 4. [Cliente Discord](#cliente-discord)
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
+   - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
 
 # Introducción
 

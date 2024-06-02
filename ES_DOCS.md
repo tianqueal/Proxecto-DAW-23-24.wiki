@@ -383,6 +383,11 @@ desarrolladores están migrando el código a nuevas versiones.
 
 En este caso, se implementó un nuevo comando que lista el precio de la luz en el día actual. El uso de la API es pública y devuelve datos en formato JSON. En la [web](https://api.preciodelaluz.org) se muestran ejemplos de uso y los endpoints disponibles.
 
+Usando los [embeds](https://discordjs.guide/popular-topics/embeds.html#embed-preview) y un bucle se puede mostrar la serie de precios de manera visual.
+
+<img width="623" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/64ba4e44-56ef-4990-ac82-4a6248823eb4">
+
+
 # Referencias
 
 - [Lazy - Documentación oficial de React](https://react.dev/reference/react/lazy).
@@ -392,3 +397,5 @@ En este caso, se implementó un nuevo comando que lista el precio de la luz en e
 - [Discord.js - Documentación oficial](https://discord.js.org).
 - [Implementar Editor.js en React](https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l)
 - [API Precio de la luz](https://api.preciodelaluz.org)
+- [Embeds en Discord](https://discordjs.guide/popular-topics/embeds.html)
+- [Documentación Discord.js para la versión elegida](https://discord.js.org/docs/packages/discord.js/14.14.1)

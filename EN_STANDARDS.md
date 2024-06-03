@@ -43,6 +43,12 @@ This plugin enhances compatibility between Prettier and Tailwind CSS. Prettier c
   title="Prettier TailwindCSS Class Sorting"
 />
 
+## The 80-column rule
+
+The 80-column rule has been a programming convention, which suggests breaking lines of code after 80 characters. Although it is not as necessary nowadays due to larger screens, it still helps with readability and code maintenance.
+
+<img width="276" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/9328f631-f132-4523-93ca-0b8bdbcb5ed9">
+
 ## WCAG AA
 
 The WCAG (Web Content Accessibility Guidelines) are a set of guidelines designed to make web content more accessible to all people, including those with disabilities. The AA level of the WCAG is one of the three levels of compliance, ensuring significant accessibility without being too restrictive on design.
@@ -66,3 +72,4 @@ Complying with the AA level of the WCAG is not only an ethical imperative but al
 - [GitHub PHP CS Fixer: Installation and documentation of the tool that facilitates local verification of the standard in the project](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer)
 - [TailwindCSS: Quick start for the automatic class formatter](https://tailwindcss.com/blog/automatic-class-sorting-with-prettier)
 - [W3C WCAG2AA](https://www.w3.org/WAI/WCAG2AA-Conformance)
+- [The 80/120 column soft margin rule - Medium](https://medium.com/@carlo.michaelis/the-80-120-column-soft-margin-rule-979526742197#:~:text=The%2080%2Dcolumn%20rule%20is,columns%20%5B1%2C2%5D.)

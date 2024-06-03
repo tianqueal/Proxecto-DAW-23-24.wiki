@@ -54,6 +54,12 @@ armonía, mejorando la legibilidad del código y manteniendo la funcionalidad de
   title="Prettier TailwindCSS Class Sorting"
 />
 
+## La '80-column rule'
+
+La regla de las 80 columnas ha sido una convención en programación, que sugiere romper líneas de código después de 80 caracteres. Aunque hoy en día no es tan necesaria debido a las pantallas grandes, sigue ayudando a la legibilidad y mantenimiento del código.
+
+<img width="276" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/9328f631-f132-4523-93ca-0b8bdbcb5ed9">
+
 ## WCAG AA
 
 Las WCAG (Web Content Accessibility Guidelines) son un conjunto de directrices diseñadas para hacer el contenido web más accesible para todas las personas, incluidas aquellas con discapacidades. El nivel AA de las WCAG es uno de los tres niveles de conformidad, que garantiza una accesibilidad significativa sin ser demasiado restrictivo para el diseño.
@@ -77,3 +83,4 @@ Cumplir con el nivel AA de las WCAG no solo es un imperativo ético, sino tambi�
 - [GitHub PHP CS Fixer: Instalación y documentación de la herramienta que facilita la verificación del estándar en el proyecto de manera local](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer)
 - [TailwindCSS: Inicio rápido del formateador automático de clases](https://tailwindcss.com/blog/automatic-class-sorting-with-prettier)
 - [W3C WCAG2AA](https://www.w3.org/WAI/WCAG2AA-Conformance)
+- [The 80/120 column soft margin rule - Medium](https://medium.com/@carlo.michaelis/the-80-120-column-soft-margin-rule-979526742197#:~:text=The%2080%2Dcolumn%20rule%20is,columns%20%5B1%2C2%5D.)

@@ -54,7 +54,7 @@ armonía, mejorando la legibilidad del código y manteniendo la funcionalidad de
   title="Prettier TailwindCSS Class Sorting"
 />
 
-## La '80-column rule'
+## "La regla de las 80 columnas"
 
 La regla de las 80 columnas ha sido una convención en programación, que sugiere romper líneas de código después de 80 caracteres. Aunque hoy en día no es tan necesaria debido a las pantallas grandes, sigue ayudando a la legibilidad y mantenimiento del código.
 

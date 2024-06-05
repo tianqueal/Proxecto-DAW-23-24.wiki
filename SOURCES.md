@@ -1,60 +1,60 @@
-# Back-end
-- https://laravel.com/
-- https://laravel.com/api/10.x/
-- https://www.php.net/releases/8.2/en.php
-- https://laravel.com/docs/10.x/eloquent
-- https://laravel.com/docs/10.x/sanctum
-- https://www.php.net/manual/es/language.oop5.php
-- https://www.webreactiva.com/blog/laravel-series-i-el-modelo-mvc
-- https://desarrolloweb.com/manuales/manual-laravel-5.html
-- https://www.ionos.com/digitalguide/hosting/technical-matters/mariadb-vs-mysql/
-- https://notasweb.me/entrada/crear-un-api-rest-en-laravel/
-- https://mailtrap.io/es/
-- https://medium.com/cs-code/laravel-email-verification-apis-9c9e8a46ab03
-- https://desarrolloweb.com/articulos/laravel-fortify
-- https://github.com/PHP-CS-Fixer/PHP-CS-Fixer#installation
-- https://dev.to/daniel_werner/under-the-hood-how-refreshdatabase-works-in-laravel-tests-2728
-- https://gonzalezjuan.medium.com/testing-laravel-con-phpunit-660afbb6e36e
-- https://stackoverflow.com/questions/51776768/laravel-reset-database-after-test
-- https://stackoverflow.com/questions/50552970/laravel-docker-the-stream-or-file-var-www-html-storage-logs-laravel-log-co
-- https://stackoverflow.com/questions/72048367/cloud-build-pass-secret-env-to-dockerfile
-- https://stackoverflow.com/questions/42297387/docker-build-with-build-arg-with-multiple-arguments
+**Back-end:**
+- Laravel. (n.d.). https://laravel.com/
+- Laravel API Documentation. (2023). https://laravel.com/api/10.x/
+- PHP: Hypertext Preprocessor. (2022). PHP 8.2 Release Announcement. https://www.php.net/releases/8.2/en.php
+- Laravel Eloquent Documentation. (2023). https://laravel.com/docs/10.x/eloquent
+- Laravel Sanctum Documentation. (2023). https://laravel.com/docs/10.x/sanctum
+- PHP: Manual del lenguaje. (2009). Programación orientada a objetos. https://www.php.net/manual/es/language.oop5.php
+- Juan José Ramos. (2021). Web Reactiva. Laravel Series I: El modelo MVC. https://www.webreactiva.com/blog/laravel-series-i-el-modelo-mvc
+- DesarrolloWeb.com. (2017). Manual de Laravel 5. https://desarrolloweb.com/manuales/manual-laravel-5.html
+- Technical matters. (2022). IONOS Digitalguide. MariaDB vs MySQL. https://www.ionos.com/digitalguide/hosting/technical-matters/mariadb-vs-mysql/
+- Iván Portillo. (2022). Notas Web. Crear un API REST en Laravel. https://notasweb.me/entrada/crear-un-api-rest-en-laravel/
+- Mailtrap. (n.d.). https://mailtrap.io/es/
+- Chandresh. (2020). Medium. Laravel Email Verification APIs. https://medium.com/cs-code/laravel-email-verification-apis-9c9e8a46ab03
+- Miguel Angel Alvarez. (2023). DesarrolloWeb.com. Laravel Fortify. https://desarrolloweb.com/articulos/laravel-fortify
+- GitHub. (n.d.). PHP-CS-Fixer. https://github.com/PHP-CS-Fixer/PHP-CS-Fixer#installation
+- Daniel Werner. (2019). DEV Community. Under the hood: How RefreshDatabase works in Laravel tests. https://dev.to/daniel_werner/under-the-hood-how-refreshdatabase-works-in-laravel-tests-2728
+- Juan David González. (2021). Medium. Testing Laravel con PHPUnit. https://gonzalezjuan.medium.com/testing-laravel-con-phpunit-660afbb6e36e
+- Stack Overflow. (n.d). Laravel reset database after test. https://stackoverflow.com/questions/51776768/laravel-reset-database-after-test
+- Stack Overflow. (n.d). Laravel Docker: The stream or file "/var/www/html/storage/logs/laravel.log" could not be opened. https://stackoverflow.com/questions/50552970/laravel-docker-the-stream-or-file-var-www-html-storage-logs-laravel-log-co
+- Stack Overflow. (n.d). Cloud Build: Pass secret env to Dockerfile. https://stackoverflow.com/questions/72048367/cloud-build-pass-secret-env-to-dockerfile
+- Stack Overflow. (n.d). Docker build with --build-arg with multiple arguments. https://stackoverflow.com/questions/42297387/docker-build-with-build-arg-with-multiple-arguments
 
-# Discord Client
-- https://www.freecodecamp.org/news/get-started-with-nodejs/
-- https://discord.js
-- https://discord.js.org/docs/packages/discord.js/14.14.1
-- https://discordjs.guide/
+**Discord Client:**
+- Krish Jaiswal. (2023). freeCodeCamp. Get started with Node.js. https://www.freecodecamp.org/news/get-started-with-nodejs/
+- Discord.js. (n.d.). https://discord.js
+- Discord.js Documentation. (2023). https://discord.js.org/docs/packages/discord.js/14.14.1
+- Discord.js Guide. (n.d.). https://discordjs.guide/
 
-# Front-end
-- https://es.react.dev/
-- https://dev.to/michael_osas/understanding-react-hooks-how-to-use-useref-usememo-and-usecallback-for-more-efficient-code-3ceh
-- https://swr.vercel.app/
-- https://swr.vercel.app/docs/getting-started
-- https://medium.com/@OscarBravelop/aprovechando-al-m%C3%A1ximo-la-potencia-de-swr-en-react-d2175d1ffff4
-- https://dev.to/thisdotmedia/por-que-deberias-usar-react-query-o-swr-1d84
-- https://axios-http.com/docs/intro
-- https://blog.openreplay.com/ajax-battle-xmlhttprequest-vs-fetch/
-- https://keepcoding.io/blog/fetch-o-axios/
-- https://www.npmjs.com/package/react-toastify
-- https://blog.logrocket.com/using-react-toastify-style-toast-messages/
-- https://areknawo.com/top-js-rich-text-editor-frameworks-for-2021/
-- https://editorjs.io/
-- https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l
-- https://github.com/editor-js/awesome-editorjs
-- https://heroicons.com/
-- https://tailwindcss.com/
-- https://tailwindcss.com/docs/guides/vite
-- https://tailwindcss.com/blog/automatic-class-sorting-with-prettier
-- https://www.uibun.dev/blog/tailwindcss-infinite-carousel
-- https://tailwindcss.com/docs/dark-mode
-- https://www.framer.com/motion/
-- https://www.framer.com/motion/examples/
-- https://anamikamodi1996.medium.com/framer-motion-over-css-animation-5881186255f1
-- https://www.developerway.com/posts/debouncing-in-react
-- https://skeletonreact.com/
-- https://react.dev/reference/react/lazy
-- https://www.robinwieruch.de/react-router-private-routes/
-- https://medium.com/@shirisha95/react-router-v6-simplified-protected-routes-85b209326a55
-- https://reactrouter.com/en/main/components/scroll-restoration
-- https://vitest.dev/
+**Front-end:**
+- React. (n.d.). https://es.react.dev/
+- Michael Osas. (2023). DEV Community. Understanding React Hooks: How to use useRef, useMemo, and useCallback for more efficient code. https://dev.to/michael_osas/understanding-react-hooks-how-to-use-useref-usememo-and-usecallback-for-more-efficient-code-3ceh
+- SWR. (n.d.). https://swr.vercel.app/
+- SWR Documentation. (2023). Getting Started. https://swr.vercel.app/docs/getting-started
+- OscarBravelop. (2023).  Medium. Aprovechando al máximo la potencia de SWR en React. https://medium.com/@OscarBravelop/aprovechando-al-m%C3%A1ximo-la-potencia-de-swr-en-react-d2175d1ffff4
+- Luis Aviles. (2021). DEV Community. Por qué deberías usar React Query o SWR. https://dev.to/thisdotmedia/por-que-deberias-usar-react-query-o-swr-1d84
+- Axios. (n.d.). https://axios-http.com/docs/intro
+- Craig Buckler. (2022). OpenReplay Blog. AJAX Battle: XMLHttpRequest vs Fetch. https://blog.openreplay.com/ajax-battle-xmlhttprequest-vs-fetch/
+- KeepCoding Blog. (2024). Fetch o Axios. https://keepcoding.io/blog/fetch-o-axios/
+- npm. (n.d.). react-toastify. https://www.npmjs.com/package/react-toastify
+- Chimezie Innocent. (2023). LogRocket Blog. Using React Toastify to style toast messages. https://blog.logrocket.com/using-react-toastify-style-toast-messages/
+- Arek Nawo. (2021). Top JS Rich Text Editor Frameworks for 2021. https://areknawo.com/top-js-rich-text-editor-frameworks-for-2021/
+- Editor.js. (n.d.). https://editorjs.io/
+- Suman Kumar. (2023). DEV Community. How to integrate Editor.js in React.js. https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l
+- GitHub. (n.d.). Awesome Editor.js. https://github.com/editor-js/awesome-editorjs
+- Heroicons. (n.d.). https://heroicons.com/
+- Tailwind CSS. (n.d.). https://tailwindcss.com/
+- Tailwind CSS Documentation. (n.d.). Guides: Vite. https://tailwindcss.com/docs/guides/vite
+- Jonathan Reinink, & Adam Wathan. (2022). Tailwind CSS Blog. Automatic class sorting with Prettier. https://tailwindcss.com/blog/automatic-class-sorting-with-prettier
+- UIBun Dev Blog. (2024). TailwindCSS Infinite Carousel. https://www.uibun.dev/blog/tailwindcss-infinite-carousel
+- Tailwind CSS Documentation. (n.d.). Dark Mode. https://tailwindcss.com/docs/dark-mode
+- Framer. (n.d). Motion. https://www.framer.com/motion/
+- Framer. (n.d.). Motion Examples. https://www.framer.com/motion/examples/
+- Anamikamodi. (2021). Medium. Framer Motion over CSS Animation. https://anamikamodi1996.medium.com/framer-motion-over-css-animation-5881186255f1
+- Nadia Makarevich. (2023). Developer Way. Debouncing in React. https://www.developerway.com/posts/debouncing-in-react
+- Skeleton React. (n.d.). https://skeletonreact.com/
+- React. (n.d.). React.lazy. https://react.dev/reference/react/lazy
+- Robin Wieruch. (2022). React Router Private Routes. https://www.robinwieruch.de/react-router-private-routes/
+- Shirisha. (2023). Medium. React Router v6 Simplified: Protected Routes. https://medium.com/@shirisha95/react-router-v6-simplified-protected-routes-85b209326a55
+- React Router. (n.d.). Scroll Restoration. https://reactrouter.com/en/main/components/scroll-restoration
+- Vitest. (n.d.). https://vitest.dev/

@@ -13,16 +13,3 @@ Este proyecto tiene como objetivo proporcionar una plataforma accesible y fácil
 - **Soporte i18n**: La API del proyecto incluye soporte para internacionalización (i18n), actualmente aceptando dos idiomas: inglés y español. Esto permite que la interfaz sea accesible para una audiencia más amplia, facilitando el uso de la plataforma por parte de usuarios que hablan diferentes idiomas.
 
 La única condición para utilizar esta aplicación es contar con un dispositivo que tenga un navegador web moderno, lo que permite a una amplia gama de usuarios acceder y utilizar la plataforma sin problemas.
-
-## Problemas Encontrados
-
-### Editor.js: Label Faltante en el Buscador de Cambio de Bloques
-
-<img width="1512" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-Borrador/assets/132884719/ac19bb83-070e-49ea-b331-9d70d6285167">
-
-No es posible asignar de manera convencional el elemento 'label' faltante en esta revisión de accesibilidad debido a que esta parte del código lo implementa la librería Editor.js. Esta limitación afecta la accesibilidad del buscador de cambio de bloques.
-
-### Modo Oscuro Aún sin Completar
-
-Debido al tiempo limitado, algunos contrastes de colores en el modo oscuro de la página no cumplen con la normativa mínima establecida en el proyecto: WCAG AA. Esto será corregido en futuras actualizaciones para asegurar una experiencia de usuario óptima en todas las condiciones de visualización.
-

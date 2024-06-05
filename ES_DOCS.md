@@ -375,6 +375,18 @@ Para manejar la inicialización y limpieza del editor, se utiliza el hook `useEf
 
 La función de limpieza dentro del `useEffect` es necesario para evitar fugas de memoria y otros problemas relacionados con el ciclo de vida del componente. En este caso, `editor.destroy()` se llama cuando el componente se desmonta, asegurando que cualquier recurso asignado por Editor.js se libere correctamente.
 
+### Estados de una nota
+
+Estos son los estados por los que una nota pasa:
+- Icono de un libro azul: Nota en modo lectura
+- Icono de círculo de flechas en gris: Nota en proceso de guardado
+- Icono verde de confirmación: Nota guardada correctamente
+- Icono rojo de alerta: Error al guardar la nota
+
+> *El GIF puede verse un poco diferente a la funcionalidad real*
+
+<img width="200px" alt="Estado de una nota" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/b0ee7d45-a7b5-4a55-b9e6-dc297c7213ec">
+
 ## TailwindCSS
 
 TailwindCSS es un framework CSS de utilidad que permite crear diseños personalizados de manera rápida y eficiente mediante clases predefinidas.

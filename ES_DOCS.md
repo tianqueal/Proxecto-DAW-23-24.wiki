@@ -244,6 +244,31 @@ Puede excluirse el test ``DatabaseTest`` mediante el siguiente comando:
 php artisan test --exclude-group=database
 ```
 
+Ejemplo del último test hecho a la API:
+
+<img width="873" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/415ff3d8-9434-4225-be59-493f85a13372">
+
+### Descripciones de pruebas exitosas hechas en PHPUnit
+
+- La aplicación responde en la ruta de incio
+- Listado de notas comunitarias para usuario no autenticados
+- Mostrado de una nota comunitaria específica para usuarios no autenticados
+- Registro de un nuevo usuario
+- Inicio de sesión de un usuario existente
+- Obtención de datos de un usuario autenticado
+- Finalizado de sesión de un usuario autenticado
+- Permitir volver a reenviar el email de verificación a un usuario autenticado
+- Verificar un email con una URL firmada
+- Un usuario autenticado puede gestionar completamente sus notas (ver, mostrar, editar, eliminar y forzar su eliminado)
+- Un usuario autenticado puede gestionar completamente su cuenta
+- Obtener los temas de una nota en contreto
+- Sincronizar los temas de una nota en contreto
+- Listar los temas disponibles
+- Mostrar un tema disponible
+- Cambiar el estado de una nota
+- Verificar que solo un usuario administrador puede acceder a las rutas ``/admin`` y gestionar los recursos
+
+
 # Front-end
 
 ## ReactJS

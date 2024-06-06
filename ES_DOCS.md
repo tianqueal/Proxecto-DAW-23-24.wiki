@@ -2,7 +2,8 @@
 
 ## Índice
 1. [Introducción](#introducción)
-2. [Laravel](#laravel)
+2. [Tecnologías utilizadas](#tecnologías-utilizadas)
+3. [Laravel](#laravel)
    - [¿Cómo está configurada la API?](#cómo-está-configurada-la-api)
    - [Acceso público](#acceso-público)
    - [Acceso autenticado](#acceso-autenticado)
@@ -14,12 +15,12 @@
    - [Internacionalización](#internacionalización)
    - [Middlewares](#middlewares)
    - [Pruebas](#pruebas)
-3. [Front-end](#front-end)
+4. [Front-end](#front-end)
    - [ReactJS](#reactjs)
    - [React Router DOM](#react-router-dom)
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
-4. [Cliente Discord](#cliente-discord)
+5. [Cliente Discord](#cliente-discord)
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
    - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
 
@@ -28,6 +29,35 @@
 En este documento se intentará describir de manera muy resumida como se ha implementado cada tecnología en las funciones de la aplicación.
 
 Adicionalmente, todos los comandos utilizados para crear el front-end como el back-end se encuentran en [Comandos](./ES_COMMANDS).
+
+# Tecnologías utilizadas
+
+**Backend**:
+  - Framework Laravel 10:
+      - PHP 8.2
+      - Eloquent ORM
+      - API RESTful
+      - Sanctum Auth
+      - Programación Orientada a Objetos
+      - Patrón de diseño Modelo-Vista-Controlador
+      - PHPUnit
+  - SGBS:
+      - MariaDB 10.11
+      - SQLite (para CI)
+  - Node.js 20:
+      - Express.js
+      - Discord.js v14
+
+**Frontend**:
+  - JavaScript (ES11):
+      - React Router DOM
+      - Editor.js
+      - Axios HTTP
+      - SWR
+  - TailwindCSS
+  - React Toastify
+  - Framer Motion
+  - Vitest
 
 # Laravel
 

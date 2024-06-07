@@ -25,6 +25,7 @@
 - Discord.js. (n.d.). https://discord.js
 - Discord.js Documentation. (2023). https://discord.js.org/docs/packages/discord.js/14.14.1
 - Discord.js Guide. (n.d.). https://discordjs.guide/
+- matthewzring. (n.d.). GitHub. A guide to Markdown on Discord. https://gist.github.com/matthewzring/9f7bbfd102003963f9be7dbcf7d40e51
 
 **Front-end:**
 - React. (n.d.). https://es.react.dev/

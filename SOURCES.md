@@ -19,6 +19,7 @@
 - Stack Overflow. (n.d). Laravel Docker: The stream or file "/var/www/html/storage/logs/laravel.log" could not be opened. https://stackoverflow.com/questions/50552970/laravel-docker-the-stream-or-file-var-www-html-storage-logs-laravel-log-co
 - Stack Overflow. (n.d). Cloud Build: Pass secret env to Dockerfile. https://stackoverflow.com/questions/72048367/cloud-build-pass-secret-env-to-dockerfile
 - Stack Overflow. (n.d). Docker build with --build-arg with multiple arguments. https://stackoverflow.com/questions/42297387/docker-build-with-build-arg-with-multiple-arguments
+- Adeyomola Kazeem. (2022). Medium. How to Deploy a Laravel App Using Apache and MySQL. https://adeyomoladev.medium.com/how-to-deploy-a-laravel-app-using-apache-and-mysql-4910a07f9a0c
 
 **Discord Client:**
 - Krish Jaiswal. (2023). freeCodeCamp. Get started with Node.js. https://www.freecodecamp.org/news/get-started-with-nodejs/

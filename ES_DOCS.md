@@ -212,7 +212,11 @@ Es uno de mis módulos favoritos de la API. La funcionalidad principal de implem
 
 Laravel intrega por defecto métodos que facilitan el envio de correos a través de plantillas Blade. Aunque naturalmente en el Framework, esta función es pensada para usarse en un monolito (todo sobre el mismo marco de trabajo), es posible adaptarlo a funcionalidades API.
 
-En el desarrollo, se ha usado un SMTP de prueba (Mailtrap). Durante la fase de despliegue se cuenta con un hosting que permite el envío limitado de correos.
+En el desarrollo, se ha usado un SMTP de prueba (Mailtrap). Durante la fase de despliegue se cuenta con un hosting que permite el envío limitado de correos. Cabe recalcar que es **limitado** y en sus políticas lo dejan en claro.
+
+
+<img width="400px" alt="Mail from MailTrap" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/c1d6b05a-a4d8-4852-a27a-01fab06fa912">
+
 
 Ejemplo de lo que debería llegar mediante un correo temporal, idioma ES:
 

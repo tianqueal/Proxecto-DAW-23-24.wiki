@@ -5,8 +5,7 @@
 2. [Tecnologías utilizadas](#tecnologías-utilizadas)
 3. [Laravel](#laravel)
    - [¿Cómo está configurada la API?](#cómo-está-configurada-la-api)
-   - [Acceso público](#acceso-público)
-   - [Acceso autenticado](#acceso-autenticado)
+   - [Clientes](#clientes)
    - [Rutas](#rutas)
    - [Controladores](#controladores)
    - [Migraciones y Seeders](#migraciones-y-seeders)
@@ -93,6 +92,44 @@ Se permite el acceso desde cualquier origen.
 
 El Middleware que controla los accesos de autenticación se encuentra en la ruta ``app/Http/Middleware/Cors.php``
 Solo se accede desde el origen especificado (CLIENT_URL) en el fichero .env
+
+## Clientes
+
+En la actual versión del proyecto, se han desarrollado dos clientes que permiten interactuar con la API, cada uno con sus funcionalidades únicas o características comunes.
+
+En la siguiente tabla se puede ver reflejado los clientes y las posibilidades de acceso a funcionalidades, o puede ser visto como un posible ***Roadmap*** de futuras mejoras.
+
+| Funcionalidad | Cliente HTTP | Cliente Frontend web | Cliente Discord API |
+| --------------|--------------|----------------------|---------------------|
+| Obtener datos de la ruta raíz de la API | ✅ | ❌ | ✅ |
+| Listar las notas de la comunidad | ✅ | ✅ | ✅ |
+| Filtrar notas de la comunidad por contenido y temas | ✅ | ✅ | ✅ |
+| Filtrar notas de la comunidad por identificador de usuario o nombre de usuario | ✅ | ❌ | ➖ (solo por username) |
+| Mostrar una nota de la comunidad por identificador | ✅ | ✅ | ✅ |
+| Listar los temas disponibles | ✅ | ✅ | ✅ |
+| Filtrar los temas disponibles por nombre | ✅ | ✅ | ✅ |
+| Mostrar un tema por identificador | ✅ | ❌ | ❌ |
+| Registrarse; iniciar y cerrar sesión; y verificar la cuenta en la plataforma | ✅ | ✅ | ❌ |
+| Solicitar reenviar el correo de verificación | ✅ | ✅ | ❌ |
+| Listar las notas del usuario autenticado | ✅ | ✅ | ❌ |
+| Filtrar las notas del usuario autenticado por contenido y temas | ✅ | ✅ | ❌ |
+| Crear, leer, actualizar y eliminar las notas del usuario autenticado | ✅ | ✅ | ❌ |
+| Listar las notas eliminadas del usuario autenticado | ✅ | ❌ | ❌ |
+| Restaurar una nota eliminada del usuario autenticado | ✅ | ❌ | ❌ |
+| Eliminar permanentemente una nota eliminada del usuario autenticado | ✅ | ❌ | ❌ |
+| Restaurar una nota eliminada del usuario autenticado | ✅ | ❌ | ❌ |
+| Listar los temas de una nota del usuario autenticado | ✅ | ✅ | ❌ |
+| Sincronizar los temas de una nota del usuario autenticado | ✅ | ✅ | ❌ |
+| Publicar una nota del usuario autenticado en la comunidad | ✅ | ✅ | ❌ |
+| Despublicar una nota del usuario autenticado en la comunidad | ✅ | ✅ | ❌ |
+| Mostrar la información del usuario autenticado | ✅ | ✅ | ❌ |
+| Cerrar la sesión del usuario autenticado en otros dispositivos | ✅ | ✅ | ❌ |
+| Listar todos los usuarios como usuario administrador | ✅ | ✅ | ❌ |
+| Crear, leer, actualizar y eliminar usuarios como usuario administrador | ✅ | ✅ | ❌ |
+| Leer, actualizar y eliminar el estado de una nota en la comunidad como usuario administrador | ✅ | ✅ | ❌ |
+| Crear, leer, actualizar y eliminar temas como usuario administrador | ✅ | ✅ | ❌ |
+| Listar todos los roles como usuario administrador | ✅ | ❌ | ❌ |
+| Crear, leer, actualizar y eliminar roles como usuario administrador | ✅ | ❌ | ❌ |
 
 ## Rutas
 

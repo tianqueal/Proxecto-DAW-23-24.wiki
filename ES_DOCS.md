@@ -22,6 +22,7 @@
 5. [Cliente Discord](#cliente-discord)
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
    - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
+   - [Comandos](#comandos)
 
 # Introducción
 
@@ -552,6 +553,20 @@ Usando los [embeds](https://discordjs.guide/popular-topics/embeds.html#embed-pre
 
 <img width="623" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/64ba4e44-56ef-4990-ac82-4a6248823eb4">
 
+## Comandos
+
+Los `Slash Commands` desarrollados permiten interactuar con las rutas públicas de la API de una manera sencilla e intuitiva, con el fin de expandir la comunidad de notas en otras plataformas comunitarias.
+
+- `/community`. Comando principal para visualizar las notas de la comunidad
+  - `list`. Lista las últimas notas en un embed con botones interactivos para navegar entre las páginas obtenidas. Es posible asignar diferentes combinaciones de filtros, además de uno adicional con respecto a la web.
+    - `content`. Filtra las notas por un contenido en específico
+    - `topics-ids`. Filtra las notas por temas en específico. Los temas deben ser introducidos en formato `1,2,3,4`. Solo se contemplarán los códigos correctos.
+    - `username`. Filtra las notas por un nombre de usuario en específico.
+  -  `note`. Muestra una nota comunitaria específica en un embed y un enlace para visualizarlo en la web de MasterNote. No se mostrarán las notas donde el contenido sea superior al permitido por el elemento.
+-  `/info`. Muestra información relevante sobre el proyecto.
+-  `/ping`. Comando de prueba del bot.
+-  `/topics`. Permite listar los temas, con identificador y nombre.
+   - `name`. Filtra los temas por búsqueda parcial de nombres. Puede usarse tanto el nombre original (inglés) como los permitidos en la localización de la API. La localización es asignada automáticamente por la API de Discord y asignada desde el bot hacía la API de MasterNote.
 
 # Referencias
 

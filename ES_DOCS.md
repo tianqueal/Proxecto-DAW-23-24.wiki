@@ -43,17 +43,19 @@ Adicionalmente, todos los comandos utilizados para crear el front-end como el ba
       - PHPUnit
   - SGBS:
       - MariaDB 10.11
-      - SQLite (para CI)
+      - SQLite (para testing)
   - Node.js 20:
       - Express.js
       - Discord.js v14
 
 **Frontend**:
   - JavaScript (ES11):
+      - React
       - React Router DOM
       - Editor.js
       - Axios HTTP
       - SWR
+      - Patrón de diseño Singleton (API Context)
   - TailwindCSS
   - React Toastify
   - Framer Motion

@@ -307,3 +307,19 @@ pnpm i --save @editorjs/checklist
 ...
 
 ```
+
+## Cliente Discord API
+
+### Crear el proyecto
+
+```bash
+
+pnpm init -y
+
+pnpm i discord.js
+
+pnpm i dotenv --save
+
+pnpm i express --save
+
+```

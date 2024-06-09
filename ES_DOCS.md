@@ -41,25 +41,32 @@ Adicionalmente, todos los comandos utilizados para crear el front-end como el ba
       - Programación Orientada a Objetos
       - Patrón de diseño Modelo-Vista-Controlador
       - PHPUnit
-  - SGBS:
+  - SGBD:
       - MariaDB 10.11
       - SQLite (para testing)
-  - Node.js 20:
-      - Express.js
-      - Discord.js v14
+  - Node.js 20 LTS:
+      - Express.js 4.19
+      - Discord.js v14.14.1
 
 **Frontend**:
   - JavaScript (ES11):
-      - React
-      - React Router DOM
-      - Editor.js
+      - React 18.2
+      - React Router DOM v6
+      - Editor.js 
       - Axios HTTP
       - SWR
-      - Patrón de diseño Singleton (API Context)
+      - Patrónes de diseño: Singleton, Context API, Custom Hook, Lazy Loading
   - TailwindCSS
   - React Toastify
   - Framer Motion
   - Vitest
+
+**Despliegue Cloud Run**
+
+Servicio de artefactos en la nube de Google.
+
+ - Servidor web Apache para la API
+ - Servidor web Nginx (Alpine) para el cliente Frontend
 
 # Laravel
 

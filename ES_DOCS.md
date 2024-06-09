@@ -9,7 +9,7 @@
    - [Rutas](#rutas)
    - [Controladores](#controladores)
    - [Migraciones y Seeders](#migraciones-y-seeders)
-   - [Email](#email)
+   - [Mail](#mail)
    - [Políticas](#políticas)
    - [Internacionalización](#internacionalización)
    - [Middlewares](#middlewares)
@@ -253,7 +253,7 @@ Para este proyecto ya se tenía en mente la estructura de la base de datos, por 
 
 Además de las migraciones, para hacer mockups en desarrollo, se han usado Seeders y Factories, los cuales son clases que ayudan a generar datos ficticios sobre las tablas para pruebas. Estos se encuentran en ``database/factories``, ``database/seeders``.
 
-## Email
+## Mail
 
 Es uno de mis módulos favoritos de la API. La funcionalidad principal de implementar esto en el proyecto, es permitir a un usuario registrado en la plataforma verificar su cuenta para desbloquear nuevas funciones en la aplicación (en esta versión, publicar una nota en la comunidad).
 

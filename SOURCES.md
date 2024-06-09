@@ -44,6 +44,7 @@
 - Editor.js. (n.d.). https://editorjs.io/
 - Suman Kumar. (2023). DEV Community. How to integrate Editor.js in React.js. https://dev.to/sumankalia/how-to-integrate-editorjs-in-reactjs-2l6l
 - GitHub. (n.d.). Awesome Editor.js. https://github.com/editor-js/awesome-editorjs
+- UI Avatars. (n.d.). https://ui-avatars.com
 - Heroicons. (n.d.). https://heroicons.com/
 - Tailwind CSS. (n.d.). https://tailwindcss.com/
 - Tailwind CSS Documentation. (n.d.). Guides: Vite. https://tailwindcss.com/docs/guides/vite

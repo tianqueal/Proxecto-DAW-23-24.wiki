@@ -66,7 +66,7 @@ Adicionalmente, todos los comandos utilizados para crear el front-end como el ba
 ## ¿Cómo está configurada la API?
 
 La API ha sido construida en Laravel, siguiendo la típica estructura Modelo-Controlador.
-Para el servidor STMP, se ha usado Mailtrap, por lo que en un entorno de despliege, posiblemente no funcione correctamente.
+Para el servidor SMTP, se ha usado Mailtrap, por lo que en un entorno de despliege, posiblemente no funcione correctamente.
 Es importante recordar que los recursos y ficheros de Laravel se han creado mediante Artisan, siguiendo las convenciones de nomenclatura.
 
 El acceso mediante otro cliente distinto al Front-end, necesita declarar el Header 'Accept' en 'application/json' para indicar a Laravel el formato correcto para acceder 

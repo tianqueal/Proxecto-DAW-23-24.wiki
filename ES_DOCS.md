@@ -354,6 +354,16 @@ Ejemplo del último test hecho a la API:
 
 ## ReactJS
 
+### Validación de formularios
+
+La API contiene mayoritariamente la lógica de negocio, es por eso que no se han "*controlado*" todos los formularios con JavaScript (validación de datos correctos antes de enviar), a pesar de eso, se tienen en cuenta algunos campos que pueden ser confusos, como el de la contraseña en el registro.
+
+La validación se realiza mediante clases 'Request' en Laravel, la cual se puede ajustar de manera muy precisa a los datos requeridos. Laravel limpia y trata todos los datos recibidos, por lo que agregar validaciones adicionales en el Frontend puede no ser tan necesario, sobre todo si cambian los requisitos de los datos, como por ejemplo, cambiar los requerimientos del nombre de usuario o contraseña.
+
+Laravel envía un objeto con los identificadores de los campos (los aceptados por la API) y en los valores se encuentran colecciones con todos los 'Target Errors'. En el siguiente GIF se visualiza el funcionamiento del envío de mensajes de la API en los campos incorrectos y como se asignan en el formulario con React.
+
+![register_form](https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/4ec215f0-031f-409e-9f84-dee737af988b)
+
 ### Lazy Loading
 
 Las aplicaciones SPA se caracterizan por cargar todo el contenido de la web al cargar la página y luego almacenarlo en caché. Esto puede ser bueno y malo a la vez, puede empeorar la primera experiencia de usuario aunque luego podrá acceder a diferentes sectores de la aplicación de manera casi instantánea. Angular tiene una forma de controlar esto mediante el uso de módulos descendientes y por la parte de React, también

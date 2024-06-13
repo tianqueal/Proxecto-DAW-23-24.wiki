@@ -588,6 +588,32 @@ Los `Slash Commands` desarrollados permiten interactuar con las rutas públicas 
 -  `/topics`. Permite listar los temas, con identificador y nombre.
    - `name`. Filtra los temas por búsqueda parcial de nombres. Puede usarse tanto el nombre original (inglés) como los permitidos en la localización de la API. La localización es asignada automáticamente por la API de Discord y asignada desde el bot hacía la API de MasterNote.
 
+## Enlace de invitación
+
+Discord, mediante los ajustes de la aplicación hecha, permite compartir un enlace público para permitir invitar al Bot a cualquier servidor donde el usuario tenga permiso. El enlace se genera en el Frontend mediante un parámetro adicional a la URL base de Discord API.
+
+
+```jsx
+
+export const DiscordClientURL = () => {
+  // Se obtiene el Identificador del cliente Discord
+  const clientId = import.meta.env.VITE_DISCORD_CLIENT_ID
+
+  // Se asigna el o los parámetros que componen la invitación  
+  const params = new URLSearchParams({
+    client_id: clientId,
+  })
+
+  // Se devuelve la URL final
+  return `https://discord.com/oauth2/authorize?${params.toString()}`
+}
+
+```
+
+El proceso de vincular el Bot a un servidor es muy intuitivo.
+
+<img width="617" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/33b16067-e5b6-4881-85fe-60268a35eb86">
+
 # Referencias
 
 - [Lazy - Documentación oficial de React](https://react.dev/reference/react/lazy).

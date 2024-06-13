@@ -1,9 +1,9 @@
-# Documentación parcial sobre la configuración del proyecto
+# Documentación técnica sobre la configuración del proyecto
 
 ## Índice
 1. [Introducción](#introducción)
 2. [Tecnologías utilizadas](#tecnologías-utilizadas)
-3. [Laravel](#laravel)
+3. [Laravel Framework](#laravel-framework)
    - [¿Cómo está configurada la API?](#cómo-está-configurada-la-api)
    - [Clientes](#clientes)
    - [Rutas](#rutas)
@@ -34,9 +34,15 @@
 
 # Introducción
 
-En este documento se intentará describir de manera muy resumida como se ha implementado cada tecnología en las funciones de la aplicación.
+En este documento se espera describir de manera breve cómo se ha implementado cada tecnología en las distintas funciones de la aplicación.
 
-Adicionalmente, todos los comandos utilizados para crear el front-end como el back-end se encuentran en [Comandos](./ES_COMMANDS).
+Este proyecto representa la culminación de numerosos conocimientos adquiridos a lo largo del curso académico, junto con un intenso aprendizaje autodidacta y la aplicación de tecnologías en entornos reales, habilidades que he desarrollado durante mi estancia en la empresa de prácticas. Cada línea de código, cada decisión técnica, refleja no solo la teoría aprendida en las aulas, sino también la experiencia práctica y los desafíos superados en el mundo profesional.
+
+La implementación de esta aplicación es un testimonio de mi dedicación, esfuerzo y pasión por la tecnología. Es un mosaico de técnicas avanzadas y herramientas innovadoras, unidas con el propósito de crear una solución funcional y eficiente. La integración de múltiples tecnologías no solo demuestra una comprensión profunda de cada una, sino también la capacidad de combinarlas para resolver problemas complejos y reales.
+
+Adicionalmente, todos los comandos utilizados para desarrollar tanto el front-end como el back-end están documentados en [Comandos](https://github.com/tianqueal/Proxecto-DAW-23-24/wiki/ES_DOCS/ES_COMMANDS), proporcionando una referencia replicable para cualquier desarrollador que desee entender y reproducir este proyecto.
+
+Esta obra no es solo un proyecto académico; es un reflejo de mi trayectoria de aprendizaje, mi capacidad para enfrentar y superar desafíos tecnológicos, y mi compromiso con la excelencia. Estoy emocionado de presentar este trabajo, que es un hito significativo en mi formación profesional y un paso firme hacia mi futuro en el mundo de la tecnología.
 
 # Tecnologías utilizadas
 
@@ -55,6 +61,7 @@ Adicionalmente, todos los comandos utilizados para crear el front-end como el ba
   - Node.js 20 LTS:
       - Express.js 4.19
       - Discord.js v14.14.1
+      - Jest
 
 **Frontend**:
   - JavaScript (ES11):
@@ -73,10 +80,13 @@ Adicionalmente, todos los comandos utilizados para crear el front-end como el ba
 
 Servicio de artefactos en la nube de Google.
 
- - Servidor web Apache para la API
- - Servidor web Nginx (Alpine) para el cliente Frontend
+- Servidor web Apache para la API: Apache está sirviendo como el servidor web que maneja las solicitudes de la API.
+- Servidor web Nginx (Alpine) para el cliente Frontend: Nginx en una imagen de Alpine está sirviendo los archivos estáticos del cliente frontend.
+- Servidor Express.js para el cliente Discord.js: Express.js está sirviendo como el servidor web para manejar las interacciones y comandos del cliente Discord.js.
 
-# Laravel
+# Laravel Framework
+
+<img width="784" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/984c9296-959f-45c6-9532-bad8a904aa62">
 
 ## ¿Cómo está configurada la API?
 
@@ -314,7 +324,7 @@ Algunos interesantes de mencionar pueden ser:
 - PublicCors y Cors: Verifican si el tráfico de origen está autorizado
 - SetLocale: Aplica i18n para las respuestas
 
-## Pruebas
+## Pruebas con PHPUnit
 
 Se han programado pruebas de funcionalidad gracias a que Laravel introduce PHPUnit nativamente. Cada fichero de 'Test' comprueba un resultado esperado en cada llamada a las rutas de la API.
 
@@ -336,7 +346,7 @@ php artisan test --exclude-group=database
 
 Ejemplo del último test hecho a la API:
 
-<img width="873" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/415ff3d8-9434-4225-be59-493f85a13372">
+<img width="400" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/415ff3d8-9434-4225-be59-493f85a13372">
 
 ### Descripciones de pruebas exitosas hechas en PHPUnit
 
@@ -360,6 +370,8 @@ Ejemplo del último test hecho a la API:
 
 
 # Front-end
+
+<img width="600" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/08ce654d-9077-4e02-9bb7-86507bfdf376">
 
 ## ReactJS
 
@@ -631,7 +643,7 @@ Como se puede observar, Lazy Loading reduce significativamente el número de sol
 - **Optimiza la experiencia del usuario**: La página se carga más rápido y es más receptiva.
 - **Reducción de datos transferidos**: Menos recursos se transfieren al inicio, lo cual es beneficioso para usuarios con conexiones lentas.
 
-### Pruebas
+### Pruebas con Vitest
 
 A diferencia de Laravel, que integra nativamente PHPUnit, React es una librería de frontend que requiere un enfoque diferente para las pruebas. En el proyecto, se ha utilizado una combinación de herramientas como `@testing-library/react` y `vitest` para realizar pruebas automatizadas.
 

@@ -62,3 +62,4 @@
 - React Router. (n.d.). Scroll Restoration. https://reactrouter.com/en/main/components/scroll-restoration
 - PrelineUI. (n.d.). https://preline.co/index.html
 - Vitest. (n.d.). https://vitest.dev/
+- Victor Bruce-Crabbe. (2024). Medium. Vitest with React Testing Library In React(created with Vite). https://victorbruce82.medium.com/vitest-with-react-testing-library-in-react-created-with-vite-3552f0a9a19a

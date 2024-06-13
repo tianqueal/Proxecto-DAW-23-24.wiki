@@ -5,7 +5,7 @@
 ### ES
 - [Comandos](./ES_COMMANDS)
 - [Documentación](./ES_DOCS)
-  - [Laravel](./ES_DOCS#laravel)
+  - [Laravel](./ES_DOCS#laravel-framework)
   - [React](./ES_DOCS#reactjs)
 - [Estándares](./ES_STANDARDS)
 - [Accesibilidad](./ES_A11Y)

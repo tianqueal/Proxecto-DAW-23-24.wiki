@@ -16,9 +16,15 @@
    - [Pruebas](#pruebas)
 4. [Front-end](#front-end)
    - [ReactJS](#reactjs)
+     - [¿Por qué no TypeScript?](#por-qué-no-typescript)
+     - [Directorios](#directorios)
+     - [Autenticación](#autenticación)
+     - [Validación de formularios](#validación-de-formularios)
+     - [Lazy Loading](#lazy-loading)
    - [React Router DOM](#react-router-dom)
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
+   - [Framer Motion](#framer-motion)
 5. [Cliente Discord](#cliente-discord)
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
    - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
@@ -355,6 +361,231 @@ Ejemplo del último test hecho a la API:
 
 ## ReactJS
 
+### ¿Por qué no TypeScript?
+
+Una de las necesidades actuales del software es mantener una claridad en la forma en la que se desarrolla. JavaScript no es que sea malo de naturaleza, pero le faltan cosas que pueden mejorar de cara a una aplicación empresarial escalable. Y es por eso que Google ha apostado en TypeScript tras su renuncia al antiguo AngularJS.
+
+TypeScript tiene una curva de aprendizaje moderada, no ha sido implementado en este proyecto debido a un gran limitante: el tiempo. Las nuevas versiones de TypeScript se han vuelto muy limitantes en la forma de declarar tipos, a pesar de eso, se utiliza mucho la 'inferencia de tipos', que es básicamente evitar declarar en todos los datos, los tipos y confiar en que TypeScript deduzca el tipo por sí mismo. Sin embargo, esto no siempre es suficiente y puede llevar a código más extenso y detallado. A continuación, se presentan algunos ejemplos para ilustrar la diferencia.
+
+#### Ejemplo de Tipado en Formularios
+
+En React con TypeScript, al tipar formularios podemos tener algo así:
+
+```tsx
+interface FormValues {
+  name: string;
+  age: number;
+}
+
+const MyForm: React.FC = () => {
+  const [values, setValues] = useState<FormValues>({ name: '', age: 0 });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setValues({
+      ...values,
+      [name]: name === 'age' ? parseInt(value) : value,
+    });
+  };
+
+  return (
+    <form>
+      <input
+        type="text"
+        name="name"
+        value={values.name}
+        onChange={handleChange}
+      />
+      <input
+        type="number"
+        name="age"
+        value={values.age}
+        onChange={handleChange}
+      />
+    </form>
+  );
+};
+```
+
+En JavaScript, el mismo formulario sería más simple:
+
+```jsx
+const MyForm = () => {
+  const [values, setValues] = useState({ name: '', age: 0 });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setValues({
+      ...values,
+      [name]: name === 'age' ? parseInt(value) : value,
+    });
+  };
+
+  return (
+    <form>
+      <input
+        type="text"
+        name="name"
+        value={values.name}
+        onChange={handleChange}
+      />
+      <input
+        type="number"
+        name="age"
+        value={values.age}
+        onChange={handleChange}
+      />
+    </form>
+  );
+};
+```
+
+#### Ejemplo de Tipado de Eventos
+
+En TypeScript, al manejar eventos es común especificar el tipo del evento:
+
+```tsx
+const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+  console.log(e.currentTarget);
+};
+```
+
+Mientras que en JavaScript:
+
+```jsx
+const handleClick = (e) => {
+  console.log(e.currentTarget);
+};
+```
+
+#### Desventajas y Beneficios de TypeScript
+
+**Desventajas:**
+
+- **Extensión del código:** Como se ve en los ejemplos, TypeScript puede hacer que el código sea más verboso. Declarar interfaces y tipos adicionales puede aumentar el tiempo de desarrollo.
+- **Curva de aprendizaje:** Para desarrolladores que no están familiarizados con los sistemas de tipos, puede ser una barrera inicial significativa.
+- **Configuración inicial:** Integrar TypeScript en un proyecto existente o configurarlo desde cero puede requerir más tiempo y esfuerzo en comparación con JavaScript.
+
+**Beneficios:**
+
+- **Autocompletado y documentación:** TypeScript proporciona un autocompletado mucho más avanzado en los editores de código, lo que mejora la productividad y reduce errores.
+- **Prevención de errores:** La tipificación estática ayuda a identificar errores en tiempo de compilación, lo que puede evitar muchos bugs difíciles de encontrar en tiempo de ejecución.
+- **Refactorización más segura:** Los cambios en el código son más fáciles de manejar y menos propensos a romper la funcionalidad cuando se sabe exactamente qué tipos de datos se están manipulando.
+
+**Conclusión**
+
+Si bien TypeScript puede añadir complejidad y ser más detallado, los beneficios a largo plazo en términos de mantenibilidad del código son significativos. No obstante, la elección entre JavaScript y TypeScript puede depender de factores como el tiempo disponible, la complejidad del proyecto y la experiencia del equipo de desarrollo.
+
+### Directorios
+
+```text
+
+# Extructura desde src/frontend/
+
+src
+    ├── assets
+    │   ├── discord-section
+    │   └── heroicons
+    │       ├── outline
+    │       └── solid
+    ├── components
+    │   ├── admin
+    │   ├── alerts
+    │   ├── auth
+    │   ├── contents
+    │   ├── form
+    │   ├── home-components
+    │   ├── loaders
+    │   ├── navigations
+    │   ├── notes
+    │   │   └── propierties
+    │   ├── profile
+    │   ├── skeletons
+    │   ├── stats
+    │   └── tables
+    ├── config
+    ├── context
+    ├── data
+    ├── helpers
+    ├── hooks
+    │   └── admin
+    ├── layouts
+    └── views
+        └── admin
+
+```
+
+#### Estructura de Directorios
+
+La estructura de directorios en `src/frontend/src` sigue un patrón modular y organizado que facilita la escalabilidad y el mantenimiento del proyecto. A continuación, se explica brevemente el propósito de cada directorio:
+
+##### assets
+Contiene todos los archivos estáticos, como imágenes, iconos y otros recursos multimedia.
+- **discord-section**: Imágenes o recursos específicos para la sección de Discord.
+- **heroicons**: Conjunto de iconos.
+  - **outline**: Iconos en estilo contorno.
+  - **solid**: Iconos en estilo sólido.
+
+##### components
+Contiene los componentes reutilizables de la aplicación. Cada subdirectorio agrupa componentes relacionados funcionalmente.
+- **admin**: Componentes específicos para el panel de administración.
+- **alerts**: Componentes para mostrar alertas y notificaciones.
+- **auth**: Componentes relacionados con la autenticación de usuarios.
+- **contents**: Componentes que manejan la visualización de contenidos.
+- **form**: Componentes de formularios.
+- **home-components**: Componentes utilizados en la página principal.
+- **loaders**: Componentes para mostrar indicadores de carga.
+- **navigations**: Componentes de navegación, como menús y barras de navegación.
+- **notes**: Componentes para la gestión de notas.
+  - **propierties**: Componentes específicos de las propiedades de las notas.
+- **profile**: Componentes relacionados con el perfil del usuario.
+- **skeletons**: Plantillas de carga (skeletons) para mejorar la experiencia del usuario mientras se cargan los datos.
+- **stats**: Componentes para mostrar estadísticas.
+- **tables**: Componentes de tablas para la visualización de datos tabulares.
+
+##### config
+Contiene archivos de configuración específica del proyecto.
+
+##### context
+Incluye los archivos de contexto de React, utilizados para manejar el estado global de la aplicación y compartir datos entre componentes sin necesidad de pasar props manualmente.
+
+##### data
+Almacena datos estáticos o mock data que pueden ser utilizados durante el desarrollo o pruebas de la aplicación.
+
+##### helpers
+Contiene funciones auxiliares y utilidades que son utilizadas en diferentes partes de la aplicación.
+
+##### hooks
+Incluye hooks personalizados de React para encapsular lógica reutilizable.
+- **admin**: Hooks específicos para la funcionalidad del panel de administración.
+
+##### layouts
+Contiene los componentes de diseño que definen la estructura general de las páginas, como encabezados, pies de página y barras laterales.
+
+##### views
+Almacena los componentes de vista, que generalmente representan páginas completas.
+- **admin**: Vistas específicas del panel de administración.
+
+#### Patrón de Directorios
+
+El patrón empleado es una combinación de la organización funcional y modular. Esto significa que los archivos y componentes se agrupan por su funcionalidad y por módulos específicos del proyecto. Este enfoque tiene varias ventajas:
+
+- **Escalabilidad**: Facilita la adición de nuevas funcionalidades sin necesidad de reorganizar el proyecto.
+- **Mantenibilidad**: Hace que el código sea más fácil de mantener y entender, ya que los desarrolladores pueden localizar rápidamente los archivos relacionados con una funcionalidad específica.
+- **Reusabilidad**: Promueve la reutilización de componentes y hooks, reduciendo la duplicación de código y mejorando la consistencia de la aplicación.
+
+Esta estructura modular y bien organizada ayuda a los desarrolladores a trabajar de manera más eficiente y a mantener una alta calidad en el código del proyecto.
+
+### Autenticación
+
+"¿Cómo se comunica React con la API? ¿Cómo se validan las credenciales de los usuarios? ¿Cómo sabe React qué usuario está conectado?" Estas con algunas preguntas que se responderán en este apartado.
+
+Laravel Sanctum permite autenticar usuarios mediante Tokens que se almacenan en la base de datos del Backend. En las rutas autenticadas, es obligatorio declarar en el `Header` de la solicitud la autorización brindada por Sanctum. Esta autorización se obtiene al registrarse por primera vez en la plataforma, o al iniciar sesión correctamente. Por defecto, no tienen expiración, pero se puede cambiar eso fácilmente al momento de la creación del token de usuario.
+
+Cuando un usuario se registra o inicia sesión en la plataforma, el Token devuelto por la API es almacenado en el `localStorage` del navegador. React mediante SWR revalidará la sesión del usuario cada cierto tiempo de manera automática. En caso de que la API rechace el Token, ya sea por caducidad, error o eliminado de Tokens vinculados al usuario (Funcionalidad: Cerrar sesión en otros dispositivos), el cliente deberá volver a autenticarse y esperar el nuevo Token de Sanctum.
+
+El Token está vinculado a un usuario, y pueden existir varios Tokens para un mismo usuario. Cuando SWR revalida la autenticación del usuario, la API devuelve un objeto con la información del usuario, y así el cliente obtiene información controlada y relevante del usuario conectado.
+
 ### Validación de formularios
 
 La API contiene mayoritariamente la lógica de negocio, es por eso que no se han "*controlado*" todos los formularios con JavaScript (validación de datos correctos antes de enviar), a pesar de eso, se tienen en cuenta algunos campos que pueden ser confusos, como el de la contraseña en el registro.
@@ -546,6 +777,158 @@ Luego, se pueden utilizar clases específicas para el modo oscuro:
 ```
 
 En este ejemplo, el fondo y el color del texto cambiarán cuando el modo oscuro esté activado.
+
+## FramerMotion
+
+Framer Motion es una biblioteca que permite crear animaciones complejas y fluidas con una sintaxis simple y declarativa. Es particularmente útil para un desarrollo Front-end donde se busca implementar animaciones dinámicas sin la complejidad que a menudo conlleva el uso de CSS o JavaScript puro.
+
+### ¿Qué es Framer Motion?
+
+Framer Motion proporciona una API intuitiva para manejar animaciones de componentes React. Ofrece varias ventajas, como la capacidad de animar cualquier propiedad CSS, transiciones suaves, y la gestión de animaciones de entrada y salida de componentes con facilidad.
+
+### Ejemplo Básico de Configuración
+
+A continuación, un ejemplo sencillo de cómo configurar una animación básica usando Framer Motion:
+
+```jsx
+import { motion } from 'framer-motion'
+
+const ExampleComponent = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
+      ¡Hola, mundo!
+    </motion.div>
+  );
+};
+
+export default ExampleComponent
+```
+
+En este ejemplo:
+- `initial` define el estado inicial de la animación.
+- `animate` define el estado final de la animación.
+- `transition` configura la duración de la transición.
+
+#### Comparación con CSS
+
+Crear la misma animación en CSS puede ser más verboso:
+
+```css
+/* styles.css */
+.fade-in {
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+}
+```
+
+```jsx
+import React, { useEffect, useState } from 'react'
+import './styles.css'
+
+const ExampleComponent = () => {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    setVisible(true)
+  }, [])
+
+  return (
+    <div className={`fade-in ${visible ? 'visible' : ''}`}>
+      ¡Hola, mundo!
+    </div>
+  )
+}
+
+export default ExampleComponent
+```
+
+Con CSS, necesitamos manejar manualmente la clase `visible` para activar la animación, lo cual puede ser más propenso a errores.
+
+### Animaciones de Salida
+
+Una de las áreas donde Framer Motion brilla es en las animaciones de salida. Con CSS, gestionar animaciones de salida puede ser complicado, especialmente cuando necesitamos eliminar elementos después de la animación.
+
+Con Framer Motion, podemos manejar esto fácilmente usando el componente `AnimatePresence`:
+
+```jsx
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+
+const ExampleComponent = () => {
+  const [isVisible, setIsVisible] = useState(true)
+
+  return (
+    <>
+      <button onClick={() => setIsVisible(!isVisible)}>
+        Toggle Visibility
+      </button>
+      <AnimatePresence>
+        {isVisible && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+          >
+            ¡Hola, mundo!
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  )
+}
+
+export default ExampleComponent
+```
+
+En este ejemplo:
+- `initial` define el estado inicial de la animación.
+- `animate` define el estado final de la animación.
+- `exit` define la animación de salida.
+- `AnimatePresence` se asegura de que las animaciones de salida se reproduzcan antes de que el componente sea eliminado del Virtual DOM.
+
+Lograr eso con CSS, requiere más trabajo y puede ser menos intuitivo.
+
+```jsx
+import React, { useEffect, useState } from 'react'
+import './styles.css'
+
+const ExampleComponent = () => {
+  const [isVisible, setIsVisible] = useState(true)
+
+  useEffect(() => {
+    if (!isVisible) {
+      const timer = setTimeout(() => setIsVisible(null), 1000)
+      return () => clearTimeout(timer)
+    }
+  }, [isVisible])
+
+  return (
+    <>
+      <button onClick={() => setIsVisible(!isVisible)}>
+        Toggle Visibility
+      </button>
+      {isVisible !== null && (
+        <div className={`fade-in-out ${isVisible ? '' : 'hidden'}`}>
+          ¡Hola, mundo!
+        </div>
+      )}
+    </>
+  )
+}
+
+export default ExampleComponent
+```
+
+En este caso, necesitamos manejar manualmente la clase `hidden` y utilizar un temporizador para eliminar el componente del DOM (Virtual) después de la animación.
 
 # Cliente Discord
 

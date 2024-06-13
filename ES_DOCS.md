@@ -21,6 +21,7 @@
      - [Autenticación](#autenticación)
      - [Validación de formularios](#validación-de-formularios)
      - [Lazy Loading](#lazy-loading)
+     - [Pruebas](#pruebas)
    - [React Router DOM](#react-router-dom)
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
@@ -629,6 +630,54 @@ Como se puede observar, Lazy Loading reduce significativamente el número de sol
 - **Optimiza la experiencia del usuario**: La página se carga más rápido y es más receptiva.
 - **Reducción de datos transferidos**: Menos recursos se transfieren al inicio, lo cual es beneficioso para usuarios con conexiones lentas.
 
+### Pruebas
+
+A diferencia de Laravel, que integra nativamente PHPUnit, React es una librería de frontend que requiere un enfoque diferente para las pruebas. En el proyecto, se ha utilizado una combinación de herramientas como `@testing-library/react` y `vitest` para realizar pruebas automatizadas.
+
+#### Proceso de Testing de Vite y Funciones Utilizadas
+
+1. **Configuración de Pruebas**: `@testing-library/react` sirve para realizar pruebas en componentes React y `vitest` para organizar y ejecutar nuestras pruebas de forma más estructurada.
+
+2. **Preparación del Entorno de Pruebas**: Mediante React Router DOM (librería usada para el routing), se crea un enrutador de memoria utilizando `createMemoryRouter` y se proporcionan la clave `routes` del objeto creado en `router.jsx` al inicio del proyecto, el cual contiene todas las rutas declaradas.
+
+3. **Ejecución de las Pruebas**:
+   - `should render the Home page on "/"`
+     - Verifica que la página de inicio se renderice correctamente al navegar a la ruta principal.
+     - Se utiliza `screen.findByText` para buscar un elemento que contenga el texto "Descubre una nueva forma de alcanzar tus metas" de forma insensible a mayúsculas y minúsculas.
+   - `should render the Community page on "/community"`
+     - Verifica que la página de comunidad se renderice correctamente al navegar a la ruta "/community".
+     - Busca un elemento que contenga el texto "Notas de la comunidad".
+   - `should render the Discord page on "/discord"`
+     - Verifica que la página de Discord se renderice correctamente al navegar a la ruta "/discord".
+     - Busca un elemento que contenga el texto "Te presentamos a MasterNote Bot".
+   - `should render the Page Not Found on invalid route`
+     - Verifica que se muestre la página de error 404 cuando se navega a una ruta no válida.
+     - Busca un elemento que contenga el texto "404".
+
+**Resultado de las pruebas**
+
+```bash
+
+ ✓ __tests__/App.test.jsx (4)
+   ✓ App Routes (4)
+     ✓ should render the Home page on "/"
+     ✓ should render the Community page on "/community"
+     ✓ should render the Discord page on "/discord"
+     ✓ should render the Page Not Found on invalid route
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:18:42
+   Duration  1.20s (transform 337ms, setup 68ms, collect 493ms, tests 117ms, environment 259ms, prepare 173ms)
+
+```
+
+4. **Consideraciones Futuras**: Actualmente, estas son solo algunas de las pruebas que se han implementado. La idea es agregar más pruebas en futuras versiones para cubrir más casos de uso. 
+
+Es importante recalcar, que las pruebas no se limitan a las declaradas anteriormente; de forma manual, se ha estado probando el proyecto en diferentes entornos (dispositivos, navegadores, servidores, hostings, etc.) con el fin de abarcar un amplio estudio de pruebas de compatibilidad y rendimiento.
+
+Las pruebas automatizadas permiten 'reutilizar' ese esfuerzo hecho anteriormente para verificar que nuevos cambios funcionen correctamente sobre las funcionalidades existentes, así permitiendo una mejor agilidad en el desarrollo.
+
 ## React Router DOM
 
 React Router DOM es una biblioteca utilizada para manejar la navegación en aplicaciones de React. Permite definir rutas en la aplicación, lo cual facilita la creación de una SPA (Single Page Application) con múltiples vistas y navegación entre ellas.
@@ -999,6 +1048,7 @@ El proceso de vincular el Bot a un servidor es muy intuitivo.
 
 # Referencias
 
+- [Vitest with React Testing Library In React](https://victorbruce82.medium.com/vitest-with-react-testing-library-in-react-created-with-vite-3552f0a9a19a)
 - [Lazy - Documentación oficial de React](https://react.dev/reference/react/lazy).
 - [React Router DOM - Documentación oficial](https://reactrouter.com/web/guides/quick-start).
 - [Editor.js - Documentación oficial](https://editorjs.io/).

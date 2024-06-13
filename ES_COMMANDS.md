@@ -333,3 +333,11 @@ pnpm i dotenv --save
 pnpm i express --save
 
 ```
+
+### Pruebas con Jest
+
+```bash
+
+npm i --save-dev jest
+
+```

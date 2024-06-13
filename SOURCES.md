@@ -26,6 +26,7 @@
 - Discord.js. (n.d.). https://discord.js
 - Discord.js Documentation. (2023). https://discord.js.org/docs/packages/discord.js/14.14.1
 - Discord.js Guide. (n.d.). https://discordjs.guide/
+- Naomi Carrigan. (2022). Build a 100 Days of Code Discord Bot with TypeScript, MongoDB, and Discord.js 13. https://www.freecodecamp.org/news/build-a-100-days-of-code-discord-bot-with-typescript-mongodb-and-discord-js-13/
 - matthewzring. (n.d.). GitHub. A guide to Markdown on Discord. https://gist.github.com/matthewzring/9f7bbfd102003963f9be7dbcf7d40e51
 
 **Front-end:**

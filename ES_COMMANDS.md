@@ -308,6 +308,16 @@ pnpm i --save @editorjs/checklist
 
 ```
 
+### Testing
+
+Durante el aprendizaje de React, he conocido algunas librerías de Testing que facilitan las pruebas automatizadas de funcionalidades. En el proyecto se generarán las mínimas indispensables.
+
+```bash
+
+pnpm i vitest @testing-library/react @testing-library/jest-dom
+
+```
+
 ## Cliente Discord API
 
 ### Crear el proyecto

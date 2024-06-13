@@ -13,7 +13,7 @@
    - [Políticas](#políticas)
    - [Internacionalización](#internacionalización)
    - [Middlewares](#middlewares)
-   - [Pruebas](#pruebas)
+   - [Pruebas con PHPUnit](#pruebas-con-phpunit)
 4. [Front-end](#front-end)
    - [ReactJS](#reactjs)
      - [¿Por qué no TypeScript?](#por-qué-no-typescript)
@@ -21,7 +21,7 @@
      - [Autenticación](#autenticación)
      - [Validación de formularios](#validación-de-formularios)
      - [Lazy Loading](#lazy-loading)
-     - [Pruebas](#pruebas)
+     - [Pruebas con Vitest](#pruebas-con-vitest)
    - [React Router DOM](#react-router-dom)
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
@@ -30,6 +30,7 @@
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
    - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
    - [Comandos](#comandos)
+   - [Pruebas con Jest](#pruebas-con-jest)
 
 # Introducción
 
@@ -1046,6 +1047,87 @@ El proceso de vincular el Bot a un servidor es muy intuitivo.
 
 <img width="617" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/33b16067-e5b6-4881-85fe-60268a35eb86">
 
+## Pruebas con Jest
+
+Jest es un popular framework de pruebas para JavaScript que proporciona una sintaxis simple para escribir pruebas unitarias y de integración.
+
+#### 1. Pruebas Unitarias
+
+Las pruebas unitarias se centran en probar unidades individuales de código, como funciones o métodos, de manera aislada.
+
+**Ejemplo de una Prueba Unitaria:**
+```js
+test("Ping Command Test", async () => {
+  const interaction = {
+    reply: jest.fn(),
+  }
+
+  await commandsMap.get("ping")(interaction)
+
+  expect(interaction.reply).toHaveBeenCalledWith("Pong!")
+})
+```
+
+Esta prueba verifica si el comando "ping" responde con "Pong!" cuando se recibe una interacción.
+
+#### 2. Pruebas de Integración
+
+Las pruebas de integración se centran en probar cómo interactúan diferentes componentes o partes del sistema. En el contexto de un bot de Discord, esto podría implicar probar cómo se manejan las interacciones de usuario y cómo el bot responde a diferentes eventos.
+
+**Ejemplo de una Prueba de Integración:**
+```js
+test("Bot Initialization Test", async () => {
+  // Simular el evento 'ready' del bot
+  client.emit("ready")
+
+  // Verificar si el bot está listo después de la inicialización
+  expect(client.user).toBeDefined()
+})
+```
+
+Esta prueba verifica si el bot se inicializa correctamente y emite el evento "ready".
+
+#### 3. Pruebas de Mocking
+
+El mocking es una técnica común en las pruebas donde se crean objetos simulados (mocks) para simular el comportamiento de objetos reales. En este contexto, implicar simular interacciones de usuario, respuestas del bot y eventos de Discord.
+
+**Ejemplo de Mocking:**
+```js
+jest.mock("discord.js")
+
+describe("Bot Tests", () => {
+  let client
+
+  beforeAll(() => {
+    client = new Client()
+    Client.mockImplementation(() => client)
+  })
+
+  // Pruebas de comandos, eventos, etc.
+})
+```
+
+En este ejemplo, `discord.js` se está simulando para evitar realizar llamadas reales a la API de Discord durante las pruebas.
+Otra alternativa es tener una segunda aplicación para hacer pruebas y realizar llamadas a la API de Discord, pero en diferentes entornos puede no ser lo recomendable:
+
+<img width="355" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/cbc12cfb-d0d2-42af-a7f2-019fed6b3e2e">
+
+### Resultado de la prueba 'Ping'
+
+```bash
+
+ PASS  __test__/bot.test.js
+  Bot Tests
+    ✓ Ping Command Test (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.587 s, estimated 1 s
+Ran all test suites.
+
+```
+
 # Referencias
 
 - [Vitest with React Testing Library In React](https://victorbruce82.medium.com/vitest-with-react-testing-library-in-react-created-with-vite-3552f0a9a19a)
@@ -1058,3 +1140,4 @@ El proceso de vincular el Bot a un servidor es muy intuitivo.
 - [API Precio de la luz](https://api.preciodelaluz.org)
 - [Embeds en Discord](https://discordjs.guide/popular-topics/embeds.html)
 - [Documentación Discord.js para la versión elegida](https://discord.js.org/docs/packages/discord.js/14.14.1)
+- [Testing y Mocking Discord.js](https://dev.to/heymarkkop/how-to-implement-test-and-mock-discordjs-v13-slash-commands-with-typescript-22lc)

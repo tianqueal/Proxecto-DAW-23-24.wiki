@@ -137,9 +137,10 @@ En la siguiente tabla se puede ver reflejado los clientes y las posibilidades de
 | Listar todos los usuarios como usuario administrador | ✅ | ✅ | ❌ |
 | Crear, leer, actualizar y eliminar usuarios como usuario administrador | ✅ | ✅ | ❌ |
 | Leer, actualizar y eliminar el estado de una nota en la comunidad como usuario administrador | ✅ | ✅ | ❌ |
-| Crear, leer, actualizar y eliminar temas como usuario administrador | ✅ | ✅ | ❌ |
+| Crear, leer, actualizar y eliminar temas como usuario administrador | ✅ | ➖ (solo leer y eliminar) | ❌ |
 | Listar todos los roles como usuario administrador | ✅ | ❌ | ❌ |
 | Crear, leer, actualizar y eliminar roles como usuario administrador | ✅ | ❌ | ❌ |
+| Listar las estadísticas de la aplicación | ✅ | ✅ | ❌ |
 
 ## Rutas
 
@@ -239,7 +240,7 @@ curl --location '{API_URL}/api/v1/login' \
 | `POST`  | `api/v1/admin/roles`                  | Admin           | Crear un nuevo rol. |
 | `PUT`   | `api/v1/admin/roles/{id}`             | Admin           | Actualizar un rol específico. |
 | `DELETE`| `api/v1/admin/roles/{id}`             | Admin           | Eliminar un rol específico. |
-
+| `GET`   | `api/v1/admin/stats`                  | Admin           | Obtener las principales estadísticas de la aplicación |
 
 ## Controladores
 

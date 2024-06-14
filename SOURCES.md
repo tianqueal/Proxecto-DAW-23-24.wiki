@@ -20,6 +20,7 @@
 - Stack Overflow. (n.d). Cloud Build: Pass secret env to Dockerfile. https://stackoverflow.com/questions/72048367/cloud-build-pass-secret-env-to-dockerfile
 - Stack Overflow. (n.d). Docker build with --build-arg with multiple arguments. https://stackoverflow.com/questions/42297387/docker-build-with-build-arg-with-multiple-arguments
 - Adeyomola Kazeem. (2022). Medium. How to Deploy a Laravel App Using Apache and MySQL. https://adeyomoladev.medium.com/how-to-deploy-a-laravel-app-using-apache-and-mysql-4910a07f9a0c
+- Fernanda Ochoa. (2015). Buenas Practicas en Commits de Git. Código Facilito. https://codigofacilito.com/articulos/buenas-practicas-en-commits-de-git
 
 **Discord Client:**
 - Krish Jaiswal. (2023). freeCodeCamp. Get started with Node.js. https://www.freecodecamp.org/news/get-started-with-nodejs/
@@ -30,6 +31,8 @@
 - matthewzring. (n.d.). GitHub. A guide to Markdown on Discord. https://gist.github.com/matthewzring/9f7bbfd102003963f9be7dbcf7d40e51
 
 **Front-end:**
+- Jordan Harband, & Kevin Smith. (2020). ECMAScript 11 Language Specification. https://262.ecma-international.org/11.0/
+- JavaScript. (2024). MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/JavaScript
 - React. (n.d.). https://es.react.dev/
 - Michael Osas. (2023). DEV Community. Understanding React Hooks: How to use useRef, useMemo, and useCallback for more efficient code. https://dev.to/michael_osas/understanding-react-hooks-how-to-use-useref-usememo-and-usecallback-for-more-efficient-code-3ceh
 - SWR. (n.d.). https://swr.vercel.app/

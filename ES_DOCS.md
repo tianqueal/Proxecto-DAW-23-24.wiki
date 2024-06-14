@@ -13,6 +13,7 @@
    - [Políticas](#políticas)
    - [Internacionalización](#internacionalización)
    - [Middlewares](#middlewares)
+   - [PSR-12](#psr-12)
    - [Pruebas con PHPUnit](#pruebas-con-phpunit)
 4. [Front-end](#front-end)
    - [ReactJS](#reactjs)
@@ -323,6 +324,19 @@ Algunos interesantes de mencionar pueden ser:
 - EnsureEmailIsVerified: verifica si un usuario tiene verificado su correo electrónico antes de publicar una nota
 - PublicCors y Cors: Verifican si el tráfico de origen está autorizado
 - SetLocale: Aplica i18n para las respuestas
+
+## PSR-12
+
+Para aplicar las reglas de PSR-12 sobre el código fuente de la API, se deben seguir los siguientes comandos sobre `src/backend`.
+
+```bash
+mkdir -p tools/php-cs-fixer
+composer require --working-dir=tools/php-cs-fixer friendsofphp/php-cs-fixer
+```
+
+```bash
+tools/php-cs-fixer/vendor/bin/php-cs-fixer fix .
+```
 
 ## Pruebas con PHPUnit
 

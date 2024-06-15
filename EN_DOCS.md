@@ -1246,6 +1246,8 @@ The developed `Slash Commands` allow interacting with the public routes of the A
 - `/topics`. Allows listing topics, with identifier and name.
   - `name`. Filters topics by partial name search. Both the original (English) name and those allowed in the API localization can be used. Localization is automatically assigned by the Discord API and assigned from the bot to the MasterNote API.
 
+<img width="622" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/bd6751de-9ce1-47c7-84c3-ae12fb032980">
+
 ## Invitation Link
 
 Discord, through the application settings, allows sharing a public link to invite the Bot to any server where the user has permission. The link is generated in the Frontend through an additional parameter to the Discord API base URL.

@@ -13,6 +13,7 @@
    - [Políticas](#políticas)
    - [Internacionalización](#internacionalización)
    - [Middlewares](#middlewares)
+   - [Rate Limit](#rate-limit)
    - [PSR-12](#psr-12)
    - [Pruebas con PHPUnit](#pruebas-con-phpunit)
 4. [Front-end](#front-end)
@@ -22,6 +23,7 @@
      - [Directorios](#directorios)
      - [Autenticación](#autenticación)
      - [Validación de formularios](#validación-de-formularios)
+     - [Debouncing](#debouncing)
      - [Lazy Loading](#lazy-loading)
      - [Pruebas con Vitest](#pruebas-con-vitest)
    - [React Router DOM](#react-router-dom)
@@ -84,7 +86,17 @@ Servicio de artefactos en la nube de Google.
 
 - Servidor web Apache para la API: Apache está sirviendo como el servidor web que maneja las solicitudes de la API.
 - Servidor web Nginx (Alpine) para el cliente Frontend: Nginx en una imagen de Alpine está sirviendo los archivos estáticos del cliente frontend.
-- Servidor Express.js para el cliente Discord.js: Express.js está sirviendo como el servidor web para manejar las interacciones y comandos del cliente Discord.js.
+- Servidor Express.js para el cliente Discord.js: Express.js está sirviendo como el servidor web para el cliente Discord.js.
+
+Todo se despliega a la nube con un simple commit aprobado a la rama `deploy`.
+
+**Integración Continua (CI) con GitHub Actions**
+
+Implementación de pruebas automatizadas para validar el código entrante a la rama `main`. Los workflows se ejecutan automáticamente durante la creación de un Pull Request, verificando el estado del código mediante las pruebas definidas para cada servicio. Este proceso asegura que solo se integre código que cumple con los estándares de calidad y funcionalidad establecidos.
+
+**Monitoreo del estado de los servicios**
+
+Herramientas como UptimeRobot permiten registrar unas estadísticas sobre el rendimiento, estado y conexión de los servicios desplegados. En la portada del repositorio se puede visualizar el estado de la API, del Frontend y del cliente Discord con los Badgets de Shields.io.
 
 # Laravel Framework
 
@@ -326,6 +338,44 @@ Algunos interesantes de mencionar pueden ser:
 - PublicCors y Cors: Verifican si el tráfico de origen está autorizado
 - SetLocale: Aplica i18n para las respuestas
 
+## Rate Limit
+
+El rate limiting es una técnica utilizada para controlar la cantidad de solicitudes que un usuario puede realizar a la API dentro de un período de tiempo específico. Esto ayuda a proteger la API contra el abuso y el uso excesivo de recursos.
+
+En las entrañas de la API, se está utilizando la función `RateLimiter::for` de Laravel para definir un limitador de tasa para las rutas de la API. Ruta `app/Providers/RouteServiceProvider.php`.
+
+```php
+RateLimiter::for('api', function (Request $request) {
+    return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+});
+```
+
+1. **RateLimiter::for('api', function (Request $request))**:
+   - Define un limitador de tasa específico para las rutas de la API.
+   - La función toma una solicitud (`$request`) como parámetro.
+
+2. **Limit::perMinute(60)**:
+   - Establece el límite de solicitudes permitidas a 60 por minuto.
+   - Esto significa que un usuario puede hacer un máximo de 60 solicitudes por minuto a la API.
+
+3. **by($request->user()?->id ?: $request->ip())**:
+   - Determina el identificador único para la limitación de tasa.
+   - Si el usuario está autenticado, se utiliza su ID (`$request->user()?->id`).
+   - Si el usuario no está autenticado, se utiliza la dirección IP de la solicitud (`$request->ip()`).
+   - El operador de fusión de nulo (`?->`) se utiliza para manejar posibles valores nulos de manera segura.
+
+Cuando un usuario supera el límite de solicitudes definido, la API devuelve un error de ["Too Many Requests" (HTTP 429)](https://http.dev/429).
+
+<img width="350" alt="Descripción del error 429" src="https://httpcats.com/429.jpg">
+
+**Beneficios:**
+
+- **Protección contra abuso**: Evita que un usuario o un conjunto de usuarios abusen de la API con demasiadas solicitudes.
+- **Mejora del rendimiento**: Ayuda a mantener el rendimiento de la API al limitar la carga en el servidor.
+- **Mejor experiencia de usuario**: Al evitar sobrecargas, todos los usuarios obtienen una mejor experiencia de servicio.
+
+Al implementar esta configuración, se asegura que la API sea utilizada de manera justa y eficiente, protegiéndola contra el uso excesivo y por ejemplo, potenciales ataques de denegación de servicio (DoS).
+
 ## PSR-12
 
 Para aplicar las reglas de PSR-12 sobre el código fuente de la API, se deben seguir los siguientes comandos sobre `src/backend`.
@@ -338,6 +388,8 @@ composer require --working-dir=tools/php-cs-fixer friendsofphp/php-cs-fixer
 ```bash
 tools/php-cs-fixer/vendor/bin/php-cs-fixer fix .
 ```
+
+Estos comandos validan que el código siga las normas de estructura de código e indica las posibles mejoras (reparándolas).
 
 ## Pruebas con PHPUnit
 
@@ -690,6 +742,99 @@ Laravel envía un objeto con los identificadores de los campos (los aceptados po
 
 ![register_form](https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/4ec215f0-031f-409e-9f84-dee737af988b)
 
+### Debouncing
+
+Una de mis preocupaciones al crear la API era la cantidad de solicitudes que el cliente iba a recibir al poner en marcha todo el proyecto. Esto, de forma preventiva, se ha [limitado con Laravel](#rate-limit) a través del proveedor de enrutamiento, pero no iba a ser suficiente.
+
+Es por ello que pude aprender el Debouncing o Debounce.
+
+El debouncing es una técnica de programación utilizada para controlar la frecuencia con la que se ejecuta una función, asegurando que se invoque solo una vez después de un período de inactividad. En otras palabras, cuando un evento se dispara repetidamente, el debouncing retrasa la ejecución de la función asociada hasta que la acción ha cesado por un tiempo específico.
+
+#### ¿Cómo funciona el Debouncing?
+
+Cuando se aplica debouncing a una función, cada vez que se activa el evento, se hace un 'reset' a un temporizador. Si el evento no vuelve a ocurrir dentro del período de tiempo especificado, la función se ejecuta. Si el evento ocurre de nuevo antes de que el temporizador finalice, el temporizador se reinicia.
+
+#### Llamadas a la API
+
+En el contexto de llamadas a la API, el debouncing es particularmente útil para mejorar el rendimiento y la eficiencia de la red. Por ejemplo, al buscar sugerencias mientras se escribe en un cuadro de búsqueda. Este es un ejemplo en JavaScript:
+
+```js
+import debounce from "just-debounce-it"
+
+function fetchSuggestions(query) {
+  fetch(`https://api.example.com/suggestions?q=${query}`)
+    .then((response) => response.json())
+    .then((data) => {
+      console.log(data)
+    })
+}
+
+const debouncedFetchSuggestions = debounce(fetchSuggestions, 500)
+
+document.getElementById("searchBox").addEventListener("input", (event) => {
+  debouncedFetchSuggestions(event.target.value)
+})
+```
+
+En este caso, `fetchSuggestions` se llamará solo una vez 500 milisegundos después de que el usuario haya dejado de escribir, reduciendo significativamente el número de solicitudes enviadas al servidor.
+
+#### ¿Sin Librerías?
+
+Implementar debouncing sin librerías en un entorno como React puede ser complejo debido al manejo del `setTimeout`, `clearTimeout`, y la necesidad de memorizar funciones con `useMemo` o `useCallback`.
+
+```jsx
+function useDebouncedFunction(fn, delay) {
+  const timeoutRef = useRef(null)
+
+  const debouncedFn = useCallback(
+    (...args) => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+      timeoutRef.current = setTimeout(() => {
+        fn(...args)
+      }, delay)
+    },
+    [fn, delay]
+  )
+
+  return debouncedFn
+}
+
+function SearchComponent() {
+  const [query, setQuery] = useState("")
+  const fetchSuggestions = (query) => {
+    // Llamada a la API
+  }
+
+  const debouncedFetchSuggestions = useDebouncedFunction(fetchSuggestions, 500)
+
+  return (
+    <input
+      value={query}
+      onChange={(e) => {
+        setQuery(e.target.value)
+        debouncedFetchSuggestions(e.target.value)
+      }}
+    />
+  )
+}
+```
+
+Le he dado la oportunidad, pero no he recibido el resultado esperado usando como ejemplo el anterior código.
+
+#### En resumen
+
+- Mejora del rendimiento
+  - **Reducción de llamadas innecesarias**: Al limitar la frecuencia de ejecución de una función, se evitan múltiples llamadas innecesarias que podrían sobrecargar el sistema.
+  - **Optimización de recursos**: Al debouncing funciones que se ejecutan en respuesta a eventos frecuentes (como `scroll` o `resize`), se optimiza el uso de CPU y memoria.
+- Experiencia de usuario
+  - **Evitar respuestas lentas**: Demasiadas solicitudes al servidor pueden ralentizar la aplicación. El debouncing ayuda a evitar esto, proporcionando una experiencia más fluida.
+  - **Prevención de comportamiento errático**: Las actualizaciones frecuentes de la interfaz de usuario pueden causar parpadeos o comportamiento errático. El debouncing ayuda a mantener la interfaz más estable y agradable.
+- Casos de uso
+  - **Búsquedas en tiempo real**: Al escribir en un cuadro de búsqueda, las solicitudes a la API para obtener sugerencias se debouncing para evitar demasiadas llamadas.
+  - **Validación de formularios**: Validar la entrada del usuario solo después de que hayan dejado de escribir por un momento.
+
 ### Lazy Loading
 
 Las aplicaciones SPA se caracterizan por cargar todo el contenido de la web al cargar la página y luego almacenarlo en caché. Esto puede ser bueno y malo a la vez, puede empeorar la primera experiencia de usuario aunque luego podrá acceder a diferentes sectores de la aplicación de manera casi instantánea. Angular tiene una forma de controlar esto mediante el uso de módulos descendientes y por la parte de React, también
@@ -920,7 +1065,7 @@ Luego, se pueden utilizar clases específicas para el modo oscuro:
 
 En este ejemplo, el fondo y el color del texto cambiarán cuando el modo oscuro esté activado.
 
-## FramerMotion
+## Framer Motion
 
 Framer Motion es una biblioteca que permite crear animaciones complejas y fluidas con una sintaxis simple y declarativa. Es particularmente útil para un desarrollo Front-end donde se busca implementar animaciones dinámicas sin la complejidad que a menudo conlleva el uso de CSS o JavaScript puro.
 

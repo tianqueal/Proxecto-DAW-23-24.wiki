@@ -1379,3 +1379,5 @@ Ran all test suites.
 - [Embeds en Discord](https://discordjs.guide/popular-topics/embeds.html)
 - [Documentación Discord.js para la versión elegida](https://discord.js.org/docs/packages/discord.js/14.14.1)
 - [Testing y Mocking Discord.js](https://dev.to/heymarkkop/how-to-implement-test-and-mock-discordjs-v13-slash-commands-with-typescript-22lc)
+
+Todas las referencias adicionales se encuentran en [MasterNote - Sources](./SOURCES)

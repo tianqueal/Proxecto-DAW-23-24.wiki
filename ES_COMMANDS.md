@@ -293,6 +293,8 @@ Para el proyecto, se van a usar los siguientes bloques:
 - Heading
 - Marker
 - Checklist
+- Code / Inline Code
+- Table
 
 ```bash
 pnpm i @editorjs/editorjs --save
@@ -303,6 +305,7 @@ pnpm i --save @editorjs/inline-code
 pnpm i --save @editorjs/code
 pnpm i --save @editorjs/simple-image
 pnpm i --save @editorjs/checklist
+pnpm i --save @editorjs/table
 
 ...
 

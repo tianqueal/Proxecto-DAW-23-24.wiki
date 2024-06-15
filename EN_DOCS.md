@@ -30,6 +30,7 @@
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
    - [Framer Motion](#framer-motion)
+   - [About Cookies](#about-cookies)
 5. [Discord Client](#discord-client)
    - [What Functions Does the Bot Have?](#what-functions-does-the-bot-have)
    - [Pre-development Testing](#pre-development-testing)
@@ -1205,6 +1206,20 @@ export default ExampleComponent
 ```
 
 In this case, we need to manually handle the `hidden` class and use a timer to remove the component from the (virtual) DOM after the animation.
+
+## About Cookies
+
+Required as they are of a technical nature, according to the General Data Protection Regulation and the Directive on Privacy and Electronic Communications of the European Union. More information at [About Cookies](https://www.aboutcookies.org) and [GDPR](https://eur-lex.europa.eu/legal-content/en/TXT/%3Furi%3DCELEX%253A32016R0679&ved=2ahUKEwjf35aWwN6GAxVp9QIHHXgqDlYQFnoECAYQAQ&usg=AOvVaw3fZ88GBP4Gosu1bnia0RoF)
+
+The following keys are stored in each browser:
+
+- **theme**: Upon loading the page, the central provider will attempt to assign the default theme of the application based on what is stored in `theme`. If the key does not exist, the default system theme will be assigned using the CSS property [prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme). The value changes when the user chooses the theme preference using the option buttons in the navigation bar, both in desktop mode (possibility to assign the system theme) or in mobile mode (toggle between light and dark mode).
+- **cookieConsent**: A string is stored which is used to verify if the user accepted cookies in the past. Cookies are automatically accepted if the user browses the Home website for at least 5 seconds. They will not be asked again unless removed from the browser.
+- **accessToken**: Credential to log in to the API and necessary to identify the user and allow obtaining and writing resources on the persistence system. When logging out of the website, the token is invalidated by the API and removed from local storage. It also allows an owner of a series of tokens to invalidate all tokens created except the token from which the request is made.
+
+<img width="361" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/f8530533-ec7c-4c24-80f1-b11371191766">
+
+> Cookie information in Spanish
 
 # Discord Client
 

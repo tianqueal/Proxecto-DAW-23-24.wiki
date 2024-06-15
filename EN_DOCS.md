@@ -734,6 +734,10 @@ Laravel sends an object with the field identifiers (those accepted by the API), 
 
 ![register_form](https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/4ec215f0-031f-409e-9f84-dee737af988b)
 
+<img width="573" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/b870f189-e0ae-4f88-b2c7-2cb84117fb7c">
+
+> Register form with local validation messages
+
 ### Debouncing
 
 One of my concerns when creating the API was the number of requests the client would receive when launching the entire project. This, preventively, has been [limited with Laravel](#rate-limit) through the routing provider, but it was not going to be enough.

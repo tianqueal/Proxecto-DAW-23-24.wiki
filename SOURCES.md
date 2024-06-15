@@ -34,6 +34,7 @@
 - Jordan Harband, & Kevin Smith. (2020). ECMAScript 11 Language Specification. https://262.ecma-international.org/11.0/
 - JavaScript. (2024). MDN Web Docs. https://developer.mozilla.org/en-US/docs/Web/JavaScript
 - React. (n.d.). https://es.react.dev/
+- Ariel Camus. (2022). Microverse. Introduction to ReactJS: A Guide for Beginners. https://www.microverse.org/blog/introduction-to-reactjs-a-guide-for-beginners
 - Michael Osas. (2023). DEV Community. Understanding React Hooks: How to use useRef, useMemo, and useCallback for more efficient code. https://dev.to/michael_osas/understanding-react-hooks-how-to-use-useref-usememo-and-usecallback-for-more-efficient-code-3ceh
 - SWR. (n.d.). https://swr.vercel.app/
 - SWR Documentation. (2023). Getting Started. https://swr.vercel.app/docs/getting-started

@@ -1209,7 +1209,7 @@ In this case, we need to manually handle the `hidden` class and use a timer to r
 
 ## About Cookies
 
-Required as they are of a technical nature, according to the General Data Protection Regulation and the Directive on Privacy and Electronic Communications of the European Union. More information at [About Cookies](https://www.aboutcookies.org) and [GDPR](https://eur-lex.europa.eu/legal-content/en/TXT/%3Furi%3DCELEX%253A32016R0679&ved=2ahUKEwjf35aWwN6GAxVp9QIHHXgqDlYQFnoECAYQAQ&usg=AOvVaw3fZ88GBP4Gosu1bnia0RoF)
+Required as they are of a technical nature, according to the General Data Protection Regulation and the Directive on Privacy and Electronic Communications of the European Union. More information at [About Cookies](https://www.aboutcookies.org) and [GDPR](https://eur-lex.europa.eu/legal-content/en/TXT/?uri=CELEX%3A32016R0679)
 
 The following keys are stored in each browser:
 

@@ -13,3 +13,6 @@ Este proyecto tiene como objetivo proporcionar una plataforma accesible y fácil
 - **Soporte i18n**: La API del proyecto incluye soporte para internacionalización (i18n), actualmente aceptando dos idiomas: inglés y español. Esto permite que la interfaz sea accesible para una audiencia más amplia, facilitando el uso de la plataforma por parte de usuarios que hablan diferentes idiomas.
 
 La única condición para utilizar esta aplicación es contar con un dispositivo que tenga un navegador web moderno, lo que permite a una amplia gama de usuarios acceder y utilizar la plataforma sin problemas.
+
+Los problemas de accesibilidad de la página se reportan en la columna 
+`A11y problems` en [MasterNote Project](https://github.com/tianqueal/Proxecto-DAW-23-24/projects)

@@ -17,6 +17,7 @@
    - [Pruebas con PHPUnit](#pruebas-con-phpunit)
 4. [Front-end](#front-end)
    - [ReactJS](#reactjs)
+     - [¿Qué es React?](#qué-es-react)
      - [¿Por qué no TypeScript?](#por-qué-no-typescript)
      - [Directorios](#directorios)
      - [Autenticación](#autenticación)
@@ -388,6 +389,71 @@ Ejemplo del último test hecho a la API:
 <img width="600" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/08ce654d-9077-4e02-9bb7-86507bfdf376">
 
 ## ReactJS
+
+### ¿Qué es React?
+
+React es una biblioteca de JavaScript desarrollada por Meta para la construcción de interfaces de usuario. Se centra en la creación de componentes reutilizables que permiten construir aplicaciones web de manera eficiente y mantenible.
+
+#### Componentes
+
+Los componentes son las piezas fundamentales de una aplicación en React. Pueden ser funcionales o basados en clases.
+
+- **Componentes funcionales**: Son funciones que reciben props (propiedades) y retornan elementos de React. Son más simples y se utilizan cuando no se necesita gestionar estado o ciclos de vida complejos.
+
+```jsx
+function Greeting(props) {
+  return <h1>Hello, {props.name}!</h1>;
+}
+```
+
+O también:
+
+```jsx
+function Greeting({ name }) {
+  return <h1>Hello, {name}!</h1>;
+}
+```
+
+
+- **Componentes de clase**: Son clases que extienden `React.Component` y tienen más funcionalidades, como el manejo de estado y métodos de ciclo de vida.
+
+```jsx
+class Greeting extends React.Component {
+  render() {
+    return <h1>Hello, {this.props.name}!</h1>;
+  }
+}
+```
+
+#### Virtual DOM
+
+El Virtual DOM es una representación ligera del DOM real en memoria. Cuando el estado de una aplicación cambia, React crea un nuevo Virtual DOM, compara la nueva versión con la anterior (diferencia), y realiza las actualizaciones mínimas necesarias en el DOM real. Esto proceso se conoce en la comunidad como "reconciliación".
+
+Esto trae beneficios como una mejor **eficiencia**, ya que se minimiza el acceso y manipulación directa del DOM, (operación costosa en términos de rendimiento); y **actualizaciones óptimas**, donde solo las partes del DOM que han cambiado se actualizan, en lugar de volver a renderizar todo.
+
+#### Beneficios generales de React
+
+1. **Componentes reutilizables**: Los componentes permiten reutilizar código y mejorar la mantenibilidad.
+2. **Desarrollo modular**: La aplicación se divide en componentes pequeños y manejables.
+3. **Ecosistema extenso**: Gran cantidad de librerías y herramientas que complementan y amplían las capacidades de React.
+4. **Comunidad activa**: Amplio soporte y contribuciones de la comunidad, lo que facilita encontrar soluciones y ejemplos.
+5. **React Hooks**: Facilitan el uso del estado y otros efectos en componentes funcionales sin necesidad de clases.
+
+#### Optimización en React
+
+1. **Uso de keys**: En listas, las keys ayudan a identificar qué items han cambiado, agregado o eliminado.
+2. **Memorization**: `React.memo`, `useMemo` y `useCallback` se utilizan para evitar renderizaciones innecesarias.
+3. **Lazy Loading**: Cargar componentes o partes del código sólo cuando son necesarios.
+4. **Paginación y carga diferida**: Reducir la cantidad de datos cargados de una sola vez.
+5. **Profiling**: Herramientas de desarrollo de React para identificar y optimizar cuellos de botella (Puede llegar a ser algo complejo).
+
+#### Otros datos sobre React
+
+- **React Router**: Para manejar la navegación y rutas en una aplicación React.
+- **Redux**: Librería para el manejo del estado global de la aplicación.
+- **Context API**: Alternativa más sencilla a Redux para manejar estados globales.
+- **Server-side rendering (SSR)**: Con frameworks como Next.js para mejorar la performance y SEO.
+- **Static site generation (SSG)**: Generar páginas estáticas a partir de React.
 
 ### ¿Por qué no TypeScript?
 
@@ -1156,6 +1222,7 @@ Ran all test suites.
 
 # Referencias
 
+- [Introducción a React](https://www.microverse.org/blog/introduction-to-reactjs-a-guide-for-beginners)
 - [Vitest with React Testing Library In React](https://victorbruce82.medium.com/vitest-with-react-testing-library-in-react-created-with-vite-3552f0a9a19a)
 - [Lazy - Documentación oficial de React](https://react.dev/reference/react/lazy).
 - [React Router DOM - Documentación oficial](https://reactrouter.com/web/guides/quick-start).

@@ -27,6 +27,7 @@
      - [Lazy Loading](#lazy-loading)
      - [Testing with Vitest](#testing-with-vitest)
    - [React Router DOM](#react-router-dom)
+   - [Intersection Observer API](#intersection-observer-api)
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
    - [Framer Motion](#framer-motion)
@@ -944,6 +945,16 @@ export default router
 ```
 
 In this example, four routes are defined that inherit from a `Layout` component. This allows using `Layout` as a template to compose the rest of the child elements, providing a base layout that is consistently applied to the components displayed on the web. This approach is useful for maintaining a consistent structure and style across different sections of the application.
+
+## Intersection Observer API
+
+The debate over API call efficiency and user experience has been pivotal in this project. I've delved deeply into understanding the complete functionality and stages of sending and receiving data between these systems.
+
+JavaScript has provided a significant standard since 2016-2017 with the [W3C's Intersection Observer](https://www.w3.org/standards/history/intersection-observer/). It was in the academic setting where I became acquainted with this complex yet streamlined API.
+
+The way elements are observed has greatly improved thanks to this API. Although it may be initially challenging to grasp, its clean structure and ability to optimize functionalities make it invaluable.
+
+In the project, it's utilized in various sections to manage elements such as the listing of community notes, users' personal notes, and in the search functionality for assignable topics to notes. Its flexibility has greatly contributed to enhancing the user experience and optimizing site performance.
 
 ## Editor.js
 

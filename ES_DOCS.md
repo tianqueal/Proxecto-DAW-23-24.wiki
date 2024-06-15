@@ -30,6 +30,7 @@
    - [Editorjs](#editorjs)
    - [TailwindCSS](#tailwindcss)
    - [Framer Motion](#framer-motion)
+   - [Sobre las Cookies](#sobre-las-cookies)
 5. [Cliente Discord](#cliente-discord)
    - [¿Qué funciones tiene el bot?](#qué-funciones-tiene-el-bot)
    - [Pruebas antes del desarrollo](#pruebas-antes-del-desarrollo)
@@ -1216,6 +1217,18 @@ export default ExampleComponent
 ```
 
 En este caso, necesitamos manejar manualmente la clase `hidden` y utilizar un temporizador para eliminar el componente del DOM (Virtual) después de la animación.
+
+## Sobre las Cookies
+
+Obligatorias al ser de carácter técnico, según la Reglamento General de Protección de Datos y la Directiva sobre Privacidad y Comunicaciones Electrónicas de la Unión Europea. Más información en [About Cookies](https://www.aboutcookies.org) y en [GDPR](https://eur-lex.europa.eu/legal-content/es/TXT/?uri=CELEX%3A32016R0679)
+
+Se almacena el cada navegador las siguientes claves:
+
+- **theme**: Al cargar la página, el proveedor central intentará asignar el tema por defecto de la aplicación según lo almacenado en `theme`. En caso de que no exista la clave, se le asignará el tema por defecto del sistema mediante la propiedad CSS [prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme). El valor cambia cuando el usuario elige la preferencia del tema mediante los botones de opciones en la barra de navegación, tanto en modo escritorio (posibilidad de asignar el tema del sistema) o en modo móvil (toggle entre modo claro y oscuro).
+- **cookieConsent**: Se almacena un string donde el cual se usa para verificar si el usuario aceptó las cookies en el pasado. Las cookies son aceptadas automáticamente si el usuario navega por el sitio web Home durante al menos 5 segundos. No se le volverá a preguntar al menos que se remuevan del navegador.
+- **accessToken**: Credencial para iniciar sesión en la API y necesaria para identificar al usuario y permitir obtener y escribir recursos sobre el sistema de persistencia. Al cerrar sesión en la web, el token es invalidado por la API y removido del almacenamiento local. También se le permite a un propietario de una serie de tokens invalidar todos los creados excepto el token desde cual hace la solicitud.
+
+<img width="361" alt="image" src="https://github.com/tianqueal/Proxecto-DAW-23-24/assets/132884719/f8530533-ec7c-4c24-80f1-b11371191766">
 
 # Cliente Discord
 

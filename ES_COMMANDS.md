@@ -338,6 +338,8 @@ pnpm i express --save
 pnpm i undici
 
 pnpm i express-rate-limit
+
+pnpm i sanitize-filename
 ```
 
 ### Pruebas con Jest

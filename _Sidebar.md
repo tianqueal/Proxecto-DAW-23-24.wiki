@@ -16,3 +16,4 @@
     - [Standards](./EN_STANDARDS)
     - [A11y](./EN_A11Y)
 - [Sources](./SOURCES)
+- [Check MasterNote Script](./CHECK_MASTERNOTE)

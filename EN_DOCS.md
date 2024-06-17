@@ -621,35 +621,35 @@ While TypeScript may add complexity and be more verbose, the long-term benefits 
 # Structure from src/frontend/
 
 src
-    ├── assets
-    │   ├── discord-section
-    │   └── heroicons
-    │       ├── outline
-    │       └── solid
-    ├── components
-    │   ├── admin
-    │   ├── alerts
-    │   ├── auth
-    │   ├── contents
-    │   ├── form
-    │   ├── home-components
-    │   ├── loaders
-    │   ├── navigations
-    │   ├── notes
-    │   │   └── propierties
-    │   ├── profile
-    │   ├── skeletons
-    │   ├── stats
-    │   └── tables
-    ├── config
-    ├── context
-    ├── data
-    ├── helpers
-    ├── hooks
-    │   └── admin
-    ├── layouts
-    └── views
-        └── admin
+├── assets
+│   ├── discord-section
+│   └── heroicons
+│       ├── outline
+│       └── solid
+├── components
+│   ├── admin
+│   ├── alerts
+│   ├── auth
+│   ├── contents
+│   ├── form
+│   ├── home-components
+│   ├── loaders
+│   ├── navigations
+│   ├── notes
+│   │   └── propierties
+│   ├── profile
+│   ├── skeletons
+│   ├── stats
+│   └── tables
+├── config
+├── context
+├── data
+├── helpers
+├── hooks
+│   └── admin
+├── layouts
+└── views
+    └── admin
 
 ```
 

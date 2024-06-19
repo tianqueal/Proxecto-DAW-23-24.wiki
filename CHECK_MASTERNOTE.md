@@ -8,7 +8,7 @@ URLS=("https://proxecto-daw-23-24-api-hnhiv3le2a-od.a.run.app/api/v1" "https://p
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
-NC='\033[0m' No color
+NC='\033[0m' # No color
 
 # Check url function
 check_url() {

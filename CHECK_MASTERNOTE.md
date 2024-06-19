@@ -27,3 +27,7 @@ for URL in "${URLS[@]}"; do
     check_url $URL
 done
 ```
+
+Presentación: [Canva](https://www.canva.com/design/DAGIgjKy45w/U1EEzaB7fPz0ebpGDWUnjQ/edit?utm_content=DAGIgjKy45w&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+Prototipos: [Figma](https://www.figma.com/file/XlZOYGJrZ836MshdTVzDhA/MasterNote-Web-App-Prototype?type=design&node-id=1%3A8&mode=design&t=KnnYLBzUuzHGFlal-1)

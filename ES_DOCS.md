@@ -221,60 +221,61 @@ curl --location '{API_URL}/api/v1/login' \
 
 ### Resumen rutas API v1
 
-| Método  | URI                                   | Nivel de acceso | Descripción |
-|---------|---------------------------------------|-----------------|-------------|
-| `GET`   | `sanctum/csrf-cookie`                 | All             | Obtener la Cookie XSRF-TOKEN, que es necesaria para manejar la protección contra CSRF (Cross-Site Request Forgery) |
-| `GET`   | `api/v1`                              | All             | Página de bienvenida con información básica de la API. |
-| `GET`   | `api/v1/public/test`                  | All             | Prueba de acceso público. |
-| `GET`   | `api/v1/public/communityNotes`        | All             | Listar notas de la comunidad. |
-| `GET`   | `api/v1/public/communityNotes/{id}`   | All             | Mostrar una nota específica de la comunidad. |
-| `POST`  | `api/v1/register`                     | Guest           | Registro de un nuevo usuario. |
-| `POST`  | `api/v1/login`                        | Guest           | Inicio de sesión para usuarios. |
-| `GET`   | `api/v1/topics`                       | All             | Listar temas disponibles. |
-| `GET`   | `api/v1/topics/{id}`                  | All             | Mostrar un tema específico. |
-| `GET`   | `api/v1/auth/test`                    | User            | Prueba de acceso autenticado. |
-| `POST`  | `api/v1/logout`                       | User            | Cerrar sesión del usuario autenticado. |
-| `GET`   | `api/v1/email/resend`                 | User            | Reenviar correo de verificación. |
-| `GET`   | `api/v1/notes/trashed`                | User            | Listar notas eliminadas (en papelera). |
-| `GET`   | `api/v1/notes/trashed/{trashedNote}`  | User            | Mostrar una nota eliminada específica. |
-| `DELETE`| `api/v1/notes/{trashedNote}/force`    | User            | Eliminar permanentemente una nota. |
-| `POST`  | `api/v1/notes/{trashedNote}/restore`  | User            | Restaurar una nota eliminada. |
-| `GET`   | `api/v1/notes`                        | User            | Listar todas las notas del usuario. |
-| `POST`  | `api/v1/notes`                        | User            | Crear una nueva nota. |
-| `GET`   | `api/v1/notes/{id}`                   | User            | Mostrar una nota específica. |
-| `PUT`   | `api/v1/notes/{id}`                   | User            | Actualizar una nota específica. |
-| `DELETE`| `api/v1/notes/{id}`                   | User            | Eliminar una nota específica. |
-| `GET`   | `api/v1/notes/{note}/topics`          | User            | Listar temas de una nota específica. |
-| `POST`  | `api/v1/notes/{note}/topics`          | User            | Añadir temas a una nota. |
-| `PUT`   | `api/v1/notes/{note}/topics`          | User            | Actualizar temas de una nota. |
-| `DELETE`| `api/v1/notes/{note}/topics`          | User            | Eliminar temas de una nota. |
-| `GET`   | `api/v1/user`                         | User            | Mostrar información del usuario autenticado. |
-| `PATCH` | `api/v1/user`                         | User            | Actualizar información del usuario autenticado. |
-| `DELETE`| `api/v1/user`                         | User            | Eliminar cuenta del usuario autenticado. |
-| `POST`  | `api/v1/user/logout-other-devices`    | User            | Cerrar sesión en otros dispositivos. |
-| `GET`   | `api/v1/verified/test`                | User (Verified) | Prueba de acceso para usuarios con email verificado. |
-| `POST`  | `api/v1/notes/{note}/publish`         | User (Verified) | Publicar una nota. |
-| `POST`  | `api/v1/notes/{note}/unpublish`       | User (Verified) | Despublicar una nota. |
-| `GET`   | `api/v1/admin/test`                   | Admin           | Prueba de acceso para administradores. |
-| `GET`   | `api/v1/admin/users`                  | Admin           | Listar todos los usuarios. |
-| `GET`   | `api/v1/admin/users/{id}`             | Admin           | Mostrar un usuario específico. |
-| `PUT`   | `api/v1/admin/users/{id}`             | Admin           | Actualizar un usuario específico. |
-| `DELETE`| `api/v1/admin/users/{id}`             | Admin           | Eliminar un usuario específico. |
-| `GET`   | `api/v1/admin/notes`                  | Admin           | Listar todas las notas que sean públicas. |
-| `GET`   | `api/v1/admin/notes/{id}`             | Admin           | Mostrar una nota pública específica. |
-| `PUT`   | `api/v1/admin/notes/{id}`             | Admin           | Actualizar el estado de una nota pública específica. |
-| `DELETE`| `api/v1/admin/notes/{id}`             | Admin           | Eliminar una nota pública específica. |
-| `GET`   | `api/v1/admin/topics`                 | Admin           | Listar todos los temas. |
-| `GET`   | `api/v1/admin/topics/{id}`            | Admin           | Mostrar un tema específico. |
-| `POST`  | `api/v1/admin/topics`                 | Admin           | Crear un nuevo tema. |
-| `PUT`   | `api/v1/admin/topics/{id}`            | Admin           | Actualizar un tema específico. |
-| `DELETE`| `api/v1/admin/topics/{id}`            | Admin           | Eliminar un tema específico. |
-| `GET`   | `api/v1/admin/roles`                  | Admin           | Listar todos los roles. |
-| `GET`   | `api/v1/admin/roles/{id}`             | Admin           | Mostrar un rol específico. |
-| `POST`  | `api/v1/admin/roles`                  | Admin           | Crear un nuevo rol. |
-| `PUT`   | `api/v1/admin/roles/{id}`             | Admin           | Actualizar un rol específico. |
-| `DELETE`| `api/v1/admin/roles/{id}`             | Admin           | Eliminar un rol específico. |
-| `GET`   | `api/v1/admin/stats`                  | Admin           | Obtener las principales estadísticas de la aplicación |
+| Método  | URI                                   | Nivel de acceso | Descripción | Parámetros/Contenido necesario |
+|---------|---------------------------------------|-----------------|-------------|------|
+| `GET`   | `sanctum/csrf-cookie`                 | All             | Obtener la Cookie XSRF-TOKEN, que es necesaria para manejar la protección contra CSRF (Cross-Site Request Forgery) | |
+| `GET`   | `api/v1`                              | All             | Página de bienvenida con información básica de la API. | |
+| `GET`   | `api/v1/public/test`                  | All             | Prueba de acceso público. | |
+| `GET`   | `api/v1/public/communityNotes`        | All             | Listar notas de la comunidad. | |
+| `GET`   | `api/v1/public/communityNotes/{id}`   | All             | Mostrar una nota específica de la comunidad. | |
+| `POST`  | `api/v1/register`                     | Guest           | Registro de un nuevo usuario. | `{ username, email, password, password_confirmation }`   |
+| `POST`  | `api/v1/login`                        | Guest           | Inicio de sesión para usuarios. | `{ email_or_username, password }` |
+| `GET`   | `api/v1/topics`                       | All             | Listar temas disponibles. | |
+| `GET`   | `api/v1/topics/{id}`                  | All             | Mostrar un tema específico. | |
+| `GET`   | `api/v1/auth/test`                    | User            | Prueba de acceso autenticado. | |
+| `POST`  | `api/v1/logout`                       | User            | Cerrar sesión del usuario autenticado. | |
+| `GET`   | `api/v1/email/resend`                 | User            | Reenviar correo de verificación. | |
+| `GET`   | `api/v1/notes/trashed`                | User            | Listar notas eliminadas (en papelera). | |
+| `GET`   | `api/v1/notes/trashed/{trashedNote}`  | User            | Mostrar una nota eliminada específica. | |
+| `DELETE`| `api/v1/notes/{trashedNote}/force`    | User            | Eliminar permanentemente una nota. | |
+| `POST`  | `api/v1/notes/{trashedNote}/restore`  | User            | Restaurar una nota eliminada. | |
+| `GET`   | `api/v1/notes`                        | User            | Listar todas las notas del usuario. | |
+| `POST`  | `api/v1/notes`                        | User            | Crear una nueva nota. | `{ content }` |
+| `GET`   | `api/v1/notes/{id}`                   | User            | Mostrar una nota específica. | |
+| `PUT`   | `api/v1/notes/{id}`                   | User            | Actualizar una nota específica. | |
+| `DELETE`| `api/v1/notes/{id}`                   | User            | Eliminar una nota específica. | |
+| `GET`   | `api/v1/notes/{note}/topics`          | User            | Listar temas de una nota específica. | |
+| `POST`  | `api/v1/notes/{note}/topics`          | User            | Añadir temas a una nota. | |
+| `PUT`   | `api/v1/notes/{note}/topics`          | User            | Actualizar temas de una nota. | |
+| `DELETE`| `api/v1/notes/{note}/topics`          | User            | Eliminar temas de una nota. | |
+| `GET`   | `api/v1/user`                         | User            | Mostrar información del usuario autenticado. | |
+| `PATCH` | `api/v1/user`                         | User            | Actualizar información del usuario autenticado. | |
+| `DELETE`| `api/v1/user`                         | User            | Eliminar cuenta del usuario autenticado. | |
+| `POST`  | `api/v1/user/logout-other-devices`    | User            | Cerrar sesión en otros dispositivos. | |
+| `GET`   | `api/v1/verified/test`                | User (Verified) | Prueba de acceso para usuarios con email verificado. | |
+| `POST`  | `api/v1/notes/{note}/publish`         | User (Verified) | Publicar una nota. | |
+| `POST`  | `api/v1/notes/{note}/unpublish`       | User (Verified) | Despublicar una nota. | |
+| `GET`   | `api/v1/admin/test`                   | Admin           | Prueba de acceso para administradores. | |
+| `GET`   | `api/v1/admin/users`                  | Admin           | Listar todos los usuarios. | |
+| `GET`   | `api/v1/admin/users/{id}`             | Admin           | Mostrar un usuario específico. | |
+| `POST`   | `api/v1/admin/users`                 | Admin           | Crear un nuevo usuario. | `{ username, email, password, password_confirmation, roles }` |
+| `PUT`   | `api/v1/admin/users/{id}`             | Admin           | Actualizar un usuario específico. | |
+| `DELETE`| `api/v1/admin/users/{id}`             | Admin           | Eliminar un usuario específico. | |
+| `GET`   | `api/v1/admin/notes`                  | Admin           | Listar todas las notas que sean públicas. | |
+| `GET`   | `api/v1/admin/notes/{id}`             | Admin           | Mostrar una nota pública específica. | |
+| `PUT`   | `api/v1/admin/notes/{id}`             | Admin           | Actualizar el estado de una nota pública específica. | |
+| `DELETE`| `api/v1/admin/notes/{id}`             | Admin           | Eliminar una nota pública específica. | |
+| `GET`   | `api/v1/admin/topics`                 | Admin           | Listar todos los temas. | |
+| `GET`   | `api/v1/admin/topics/{id}`            | Admin           | Mostrar un tema específico. | |
+| `POST`  | `api/v1/admin/topics`                 | Admin           | Crear un nuevo tema. | `{ name }` |
+| `PUT`   | `api/v1/admin/topics/{id}`            | Admin           | Actualizar un tema específico. | |
+| `DELETE`| `api/v1/admin/topics/{id}`            | Admin           | Eliminar un tema específico. | |
+| `GET`   | `api/v1/admin/roles`                  | Admin           | Listar todos los roles. | |
+| `GET`   | `api/v1/admin/roles/{id}`             | Admin           | Mostrar un rol específico. | |
+| `POST`  | `api/v1/admin/roles`                  | Admin           | Crear un nuevo rol. | `{ name }` |
+| `PUT`   | `api/v1/admin/roles/{id}`             | Admin           | Actualizar un rol específico. | |
+| `DELETE`| `api/v1/admin/roles/{id}`             | Admin           | Eliminar un rol específico. | |
+| `GET`   | `api/v1/admin/stats`                  | Admin           | Obtener las principales estadísticas de la aplicación | |
 
 ## Controladores
 
